@@ -1,0 +1,278 @@
+[
+ {
+  "step": "Window title (Orca+T)",
+  "keys": "Insert+t",
+  "expected": "ParityProof",
+  "heard_expected": true,
+  "spoken": [
+   "Examples - ParityProof frame.",
+   "17:10:45"
+  ]
+ },
+ {
+  "step": "First Tab reaches the skip link",
+  "keys": "Tab",
+  "expected": "Skip to main content",
+  "heard_expected": false,
+  "spoken": []
+ },
+ {
+  "step": "Tab on to the menu",
+  "keys": "Tab",
+  "expected": "Audit",
+  "heard_expected": true,
+  "spoken": [
+   "banner",
+   "navigation Primary",
+   "List with 6 items.",
+   "Audit link."
+  ]
+ },
+ {
+  "step": "Shift+Tab back to the skip link",
+  "keys": "Shift+Tab",
+  "expected": "Skip to main content",
+  "heard_expected": true,
+  "spoken": [
+   "leaving list.",
+   "leaving navigation.",
+   "leaving banner.",
+   "Skip to main content link."
+  ]
+ },
+ {
+  "step": "Tab to the first example",
+  "keys": "Tab",
+  "expected": "Open The missing maximum",
+  "heard_expected": true,
+  "spoken": [
+   "banner",
+   "navigation Primary",
+   "List with 6 items.",
+   "Audit link.",
+   "Challenge link.",
+   "Examples link.",
+   "Benchmark link.",
+   "Methodology link.",
+   "Why it differs link.",
+   "leaving list.",
+   "leaving navigation.",
+   "leaving banner.",
+   "main content",
+   "List with 5 items.",
+   "Open The missing maximum push button."
+  ]
+ },
+ {
+  "step": "Open the example",
+  "keys": "Return",
+  "expected": "Does the accessible version",
+  "heard_expected": true,
+  "spoken": [
+   "Does the accessible version answer the same questions? clickable."
+  ]
+ },
+ {
+  "step": "Tab to Check answers",
+  "keys": "Tab",
+  "expected": "Check answers",
+  "heard_expected": true,
+  "spoken": [
+   "region Chart",
+   "Source data.",
+   "table with 4 rows 3 columns",
+   "Center column header.",
+   "row 2.",
+   "column 1",
+   "Name, row 1 entry Center A selected.",
+   "Focus mode",
+   "Value (kits) column header.",
+   "column 2",
+   "Value, row 1 entry 45 selected.",
+   "Actions column header.",
+   "column 3",
+   "Remove row 1 push button.",
+   "Browse mode",
+   "Center column header.",
+   "row 3.",
+   "column 1",
+   "Name, row 2 entry Center B selected.",
+   "Focus mode",
+   "Value (kits) column header.",
+   "column 2",
+   "Value, row 2 entry 35 selected.",
+   "Actions column header.",
+   "column 3",
+   "Remove row 2 push button.",
+   "Browse mode",
+   "Center column header.",
+   "row 4.",
+   "column 1",
+   "Name, row 3 entry Center C selected.",
+   "Focus mode",
+   "Value (kits) column header.",
+   "column 2",
+   "Value, row 3 entry 20 selected.",
+   "Actions column header.",
+   "column 3",
+   "Remove row 3 push button.",
+   "Browse mode",
+   "leaving table.",
+   "Add row push button.",
+   "Allowed values panel.",
+   "Minimum entry 0 selected.",
+   "Focus mode",
+   "Maximum entry 100 selected.",
+   "Step entry 1 selected.",
+   "leaving panel.",
+   "Chart details toggle button collapsed.",
+   "Load a file toggle button collapsed.",
+   "leaving region.",
+   "region Accessible content",
+   "Alt text entry Three community centers received a total of 100 kits. Center C received ",
+   "Add a long description or data table toggle button collapsed.",
+   "leaving region.",
+   "region Questions to check",
+   "List with 1 item.",
+   "Question 1 panel.",
+   "Question combo box.",
+   "Which is highest?",
+   "opens menu",
+   "leaving panel.",
+   "leaving list.",
+   "Add question push button.",
+   "Browse mode",
+   "leaving region.",
+   "region Run the check",
+   "Options toggle button collapsed.",
+   "Focus mode",
+   "Check answers push button.",
+   "Browse mode"
+  ]
+ },
+ {
+  "step": "Run the check; the result is announced",
+  "keys": "Return",
+  "expected": "1 ambiguous",
+  "heard_expected": true,
+  "spoken": [
+   "Checking…",
+   "leaving region.",
+   "region Results",
+   "Results heading level 2 clickable.",
+   "Check complete. 0 determined, 1 ambiguous, 0 contradicted, 0 unverified."
+  ]
+ },
+ {
+  "step": "Next heading shortcut (H) gives the question and verdict",
+  "keys": "h",
+  "expected": "highest value? Ambiguous",
+  "heard_expected": true,
+  "spoken": [
+   "Which center has the highest value? Ambiguous heading level 3."
+  ]
+ },
+ {
+  "step": "Read on to the answer from the source data",
+  "keys": "Down",
+  "expected": "Center A.",
+  "heard_expected": true,
+  "spoken": [
+   "A different dataset satisfies every accessible statement but gives a different answer.",
+   "Answer from the source data: ",
+   "Center A."
+  ]
+ },
+ {
+  "step": "Next image shortcut (G) reads the chart",
+  "keys": "g",
+  "expected": "chart",
+  "heard_expected": true,
+  "spoken": [
+   "Original chart. Bar chart, kits: Center A 45, Center B 35, Center C 20. image."
+  ]
+ },
+ {
+  "step": "Next table shortcut (T)",
+  "keys": "t",
+  "expected": "Values side by side",
+  "heard_expected": true,
+  "spoken": [
+   "Values side by side",
+   "table with 4 rows 3 columns",
+   "leaving figure.",
+   "Values side by side.",
+   "table with 4 rows 3 columns",
+   "Center column header.",
+   "row 1.",
+   "column 1."
+  ]
+ },
+ {
+  "step": "Read a table cell",
+  "keys": "Down",
+  "expected": "Center A",
+  "heard_expected": true,
+  "spoken": [
+   "Center A.",
+   "Original column header 45.",
+   "Alternative column header 40 ◆ changed.",
+   "Center B.",
+   "Original column header 35.",
+   "Alternative column header 40 ◆ changed."
+  ]
+ },
+ {
+  "step": "Tab to Suggest a repair",
+  "keys": "Tab",
+  "expected": "Suggest a repair",
+  "heard_expected": true,
+  "spoken": [
+   "leaving table.",
+   "leaving region.",
+   "region How the text was interpreted",
+   "List with 2 items.",
+   "Edit meaning of Three community centers received a total of 100 kits. collapsed push button.",
+   "Focus mode",
+   "Ignore Three community centers received a total of 100 kits. push button.",
+   "Browse mode",
+   "Edit meaning of Center C received the fewest. collapsed push button.",
+   "Focus mode",
+   "Ignore Center C received the fewest. push button.",
+   "Browse mode",
+   "leaving list.",
+   "leaving region.",
+   "Suggest a repair push button."
+  ]
+ },
+ {
+  "step": "The repair panel is announced",
+  "keys": "Return",
+  "expected": "Suggested repair",
+  "heard_expected": true,
+  "spoken": [
+   "Finding a repair…",
+   "Suggested repair. Every selected task is determined after repair."
+  ]
+ },
+ {
+  "step": "Read on to the proposed sentence",
+  "keys": "Down",
+  "expected": "exceeds",
+  "heard_expected": true,
+  "spoken": [
+   "Every selected task is determined after repair.",
+   "Current content heading level 3.",
+   "Description list with 1 term.",
+   "Alt text description term.",
+   "Three community centers received a total of 100 kits. Center C received the  description value.",
+   "fewest.",
+   "leaving list.",
+   "Proposed content heading level 3.",
+   "Description list with 1 term.",
+   "Alt text description term.",
+   "Three community centers received a total of 100 kits. Center C received the  description value.",
+   "fewest. Center A exceeds Center B."
+  ]
+ }
+]

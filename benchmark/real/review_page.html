@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Caption review</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#767676, #9a9a9a); --soft: light-dark(#f2f5f4, #1e2625); --go: light-dark(#17594f, #8fd3c6) }
+  body { font: 17px/1.5 system-ui, sans-serif; max-width: 78rem; margin: 0 auto; padding: 1rem }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem }
+  @media (max-width: 60rem) { .two { grid-template-columns: minmax(0, 1fr) } }
+  img { max-width: 100%; background: #fff }
+  table { border-collapse: collapse } td, th { border: 1px solid var(--line); padding: .15rem .6rem; text-align: left }
+  .data { max-height: 22rem; overflow: auto }
+  fieldset { border: 1px solid var(--line); margin: 0 0 1rem; padding: .5rem 1rem }
+  label { display: inline-block; margin-right: 1.2rem; padding: .2rem 0 }
+  button, select, textarea { font: inherit; padding: .4rem .9rem } textarea { width: 100%; box-sizing: border-box }
+  button.main { background: var(--go); color: light-dark(#fff, #10201d); border: 1px solid var(--go) }
+  :focus-visible { outline: 3px solid var(--go); outline-offset: 2px }
+  .note { background: var(--soft); padding: .6rem 1rem } blockquote { margin: 0 0 1rem; font-size: 1.1rem }
+  nav { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; margin: 1rem 0 }
+</style>
+<main>
+<h1>Caption review</h1>
+<p id="status" role="status"></p>
+<div id="app"></div>
+</main>
+<script id="payload" type="application/json">__DATA__</script>
+<script>
+'use strict'
+const { mode, data } = JSON.parse(document.getElementById('payload').textContent)
+const items = Object.fromEntries(data.items.map((d) => [d.id, d]))
+const LABELS = {
+  determined: 'Determined: the words allow only one answer',
+  ambiguous: 'Ambiguous: another chart fits the words and gives a different answer',
+  contradicted: 'Contradicted: something in the caption is false for this data',
+  unclear: 'Unclear: I cannot decide',
+}
+const app = document.getElementById('app'), status = document.getElementById('status')
+const el = (tag, props = {}, ...kids) => {
+  const n = Object.assign(document.createElement(tag), props)
+  n.append(...kids.flat().filter((k) => k != null))
+  return n
+}
+const store = {
+  get: (k) => { try { return JSON.parse(localStorage.getItem(k)) } catch { return null } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { status.textContent = 'This browser is not saving progress. Export before you close the page.' } },
+}
+const download = (name, value) => {
+  const a = el('a', { download: name, href: URL.createObjectURL(new Blob([JSON.stringify(value, null, 1)], { type: 'application/json' })) })
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+}
+const radios = (name, legend, options, chosen, disabled, onpick) => el('fieldset', { disabled },
+  el('legend', {}, legend),
+  Object.entries(options).map(([v, text]) => el('label', {},
+    el('input', { type: 'radio', name, value: v, checked: chosen === v, onchange: () => onpick(v) }), ' ', text)))
+const chart = (d) => el('section', {},
+  el('h2', { tabIndex: -1, id: 'head' }, d.title),
+  d.image ? el('img', { src: d.image, alt: 'The original chart. Its data is in the table below.' }) : el('p', {}, 'The chart image is missing.'),
+  el('h3', {}, 'Data'), el('p', {}, `Unit: ${d.unit || 'none given'}. Possible values: ${d.range}.`),
+  el('div', { className: 'data', tabIndex: 0, role: 'region', ariaLabel: 'Data table' }, el('table', {},
+    el('tr', {}, el('th', { scope: 'col' }, 'Category'), el('th', { scope: 'col' }, 'Value')),
+    d.data.map(([n, v]) => el('tr', {}, el('td', {}, n), el('td', {}, v))))))
+const caption = (d) => [el('h3', {}, 'Caption'), el('blockquote', {}, d.sentences.map((s) => s.text).join(' '))]
+const show = (...kids) => { app.replaceChildren(...kids); document.getElementById('head')?.focus() }
+
+function labelling(who) {
+  const key = `parityproof-review-${who}`, saved = store.get(key) ?? {}, ids = data.assigned[who]
+  let at = Math.max(0, ids.findIndex((i) => !saved[i]?.done))
+  const save = () => store.set(key, saved)
+  const draw = () => {
+    const d = items[ids[at]], r = (saved[d.id] ??= { blind: [null, null, null, null], locked: false, claims: {}, note: '', done: false })
+    const finished = ids.filter((i) => saved[i]?.done).length
+    status.textContent = `${who}: caption ${at + 1} of ${ids.length}. ${finished} finished. Progress is saved in this browser.`
+    const right = el('section', {}, caption(d),
+      el('h3', {}, r.locked ? 'Your answers (kept as first given)' : 'Step 1: your answers'),
+      el('p', {}, 'Assume the caption is all a reader has. Can they answer?'),
+      d.questions.map((q, k) => radios(`q${k}`, q, LABELS, r.blind[k], r.locked, (v) => { r.blind[k] = v; save() })))
+    if (!r.locked) right.append(el('button', { className: 'main', onclick: () => {
+      if (r.blind.includes(null)) { status.textContent = 'Answer all four questions first.'; return }
+      r.locked = true; save(); draw()
+    } }, 'Save answers and show the draft'))
+    else {
+      right.append(el('h3', {}, 'Step 2: check the draft'),
+        el('p', { className: 'note' }, 'Draft labels: ' + d.questions.map((q, k) => `${q} ${d.draft[k]}${d.draft[k] === r.blind[k] ? '' : ' (you said ' + r.blind[k] + ')'}`).join('; ')),
+        ...d.sentences.map((s, k) => el('div', {}, el('p', {}, `Sentence ${k + 1}: ${s.text}`),
+          el('ul', {}, (s.claims.length ? s.claims : ['No checkable claim']).map((c) => el('li', {}, c))),
+          radios(`c${k}`, `Is this a fair reading of sentence ${k + 1}?`, { yes: 'Yes', no: 'No' }, r.claims[k], false, (v) => { r.claims[k] = v; save() }))),
+        el('label', { htmlFor: 'note' }, 'What is wrong, or anything to discuss (needed if you chose No)'),
+        el('textarea', { id: 'note', rows: 3, value: r.note, oninput: (e) => { r.note = e.target.value; save() } }),
+        el('p', {}, el('button', { className: 'main', onclick: () => {
+          if (d.sentences.some((_, k) => !r.claims[k])) { status.textContent = 'Answer Yes or No for every sentence.'; return }
+          if (Object.values(r.claims).includes('no') && !r.note.trim()) { status.textContent = 'Say what is wrong in the note.'; return }
+          r.done = true; save(); if (at < ids.length - 1) at++; draw()
+        } }, 'Finish this caption')))
+    }
+    show(el('nav', { ariaLabel: 'Captions' },
+      el('button', { disabled: at === 0, onclick: () => { at--; draw() } }, 'Previous'),
+      el('button', { disabled: at === ids.length - 1, onclick: () => { at++; draw() } }, 'Next'),
+      el('button', { onclick: () => {
+        const captions = Object.fromEntries(Object.entries(saved).filter(([, v]) => v.done).map(([i, v]) => [i, { blind: v.blind, claims: v.claims, note: v.note }]))
+        download(`review-${who.toLowerCase()}.json`, { kind: 'parityproof-review', reviewer: who, captions })
+      } }, `Export ${finished} finished`)), el('div', { className: 'two' }, chart(d), right))
+  }
+  draw()
+}
+
+function start() {
+  show(el('h2', { id: 'head', tabIndex: -1 }, 'Before you start'),
+    el('p', {}, 'For each caption, look at the chart, answer four questions, and only then see the draft labels. Please do not discuss captions with the other reviewer until both of you have exported.'),
+    el('ul', {}, Object.values(LABELS).map((t) => el('li', {}, t))),
+    el('ul', {},
+      el('li', {}, 'A caption that is false anywhere counts as contradicted for all four questions.'),
+      el('li', {}, '“About 40” means within 10% of 40. A number with no hedge must match the data to its last written digit.'),
+      el('li', {}, '“A is the highest” means A alone. “A and B are the highest” means the top two, in any order.'),
+      el('li', {}, 'Work from the words, not from what the chart shows. A reader of the caption cannot see it.')),
+    el('p', {}, 'Who is reviewing?'),
+    el('nav', { ariaLabel: 'Reviewer' }, Object.keys(data.assigned).map((n) => el('button', { className: 'main', onclick: () => labelling(n) }, `${n} (${data.assigned[n].length} captions)`))))
+}
+
+function resolving() {
+  const key = 'parityproof-resolve', saved = store.get(key) ?? {}, list = data.waiting
+  let at = 0
+  const id = (w) => `${w.id}/${w.question}`
+  const ready = () => list.filter((w) => saved[id(w)]?.label && saved[id(w)].reason.trim())
+  const draw = () => {
+    const w = list[at], d = items[w.id], r = (saved[id(w)] ??= { label: null, reason: '' })
+    status.textContent = `Question ${at + 1} of ${list.length}. ${ready().length} decided.`
+    show(el('nav', { ariaLabel: 'Questions' },
+      el('button', { disabled: at === 0, onclick: () => { at--; draw() } }, 'Previous'),
+      el('button', { disabled: at === list.length - 1, onclick: () => { at++; draw() } }, 'Next'),
+      el('button', { onclick: () => download('resolution.json', { kind: 'parityproof-resolution', decisions: ready().map((x) => ({ id: x.id, question: x.question, ...saved[id(x)] })) }) }, 'Export decisions')),
+    el('div', { className: 'two' }, chart(d), el('section', {}, caption(d), el('h3', {}, d.questions[w.question]),
+      el('ul', {}, Object.entries(w.given).map(([n, v]) => el('li', {}, `${n}: ${v}`)), el('li', {}, `Draft: ${w.draft}`),
+        w.claim_disputed ? el('li', {}, 'A reviewer rejected one of the drafted readings.') : null,
+        Object.entries(w.notes).map(([n, v]) => el('li', {}, `${n} wrote: ${v}`))),
+      radios('final', 'Decide together', LABELS, r.label, false, (v) => { r.label = v; store.set(key, saved) }),
+      el('label', { htmlFor: 'why' }, 'Reason (needed)'),
+      el('textarea', { id: 'why', rows: 3, value: r.reason, oninput: (e) => { r.reason = e.target.value; store.set(key, saved) } }))))
+  }
+  draw()
+}
+mode === 'resolve' ? resolving() : start()
+</script>
+</html>

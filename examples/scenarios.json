@@ -1,0 +1,72 @@
+[
+  {
+    "id": "missing-maximum",
+    "title": "The missing maximum",
+    "summary": "The total and the lowest center are stated, but not the highest.",
+    "teaches": "Alt text that sounds complete can still leave a basic question open.",
+    "request": {
+      "dataset": {"title": "Relief kits received by center", "chart_type": "bar", "unit": "kits", "category_label": "Center", "provenance": "example",
+        "points": [{"name": "Center A", "value": "45"}, {"name": "Center B", "value": "35"}, {"name": "Center C", "value": "20"}]},
+      "domain": {"minimum": "0", "maximum": "100", "step": "1", "unit": "kits"},
+      "representation": {"alt_text": "Three community centers received a total of 100 kits. Center C received the fewest.", "long_description": "", "table": ""},
+      "tasks": [{"type": "maximum"}],
+      "options": {"tolerance": "0", "prefer_unique_alternative": false}
+    }
+  },
+  {
+    "id": "table-resolves",
+    "title": "A table fills the gap",
+    "summary": "The same short alt text, now with an accessible data table.",
+    "teaches": "Accessible content is judged as a whole. Short alt text is fine when the table answers the question.",
+    "request": {
+      "dataset": {"title": "Relief kits received by center", "chart_type": "bar", "unit": "kits", "category_label": "Center", "provenance": "example",
+        "points": [{"name": "Center A", "value": "45"}, {"name": "Center B", "value": "35"}, {"name": "Center C", "value": "20"}]},
+      "domain": {"minimum": "0", "maximum": "100", "step": "1", "unit": "kits"},
+      "representation": {"alt_text": "Three community centers received a total of 100 kits. Center C received the fewest.", "long_description": "", "table": "Center,Value (kits)\nCenter A,45\nCenter B,35\nCenter C,20"},
+      "tasks": [{"type": "maximum"}, {"type": "lookup", "entity": "Center B"}, {"type": "difference", "left": "Center A", "right": "Center B"}],
+      "options": {"tolerance": "0", "prefer_unique_alternative": false}
+    }
+  },
+  {
+    "id": "false-statement",
+    "title": "A false statement",
+    "summary": "The description names the wrong center as the highest.",
+    "teaches": "A false claim is reported as a contradiction, not as missing information.",
+    "request": {
+      "dataset": {"title": "Relief kits received by center", "chart_type": "bar", "unit": "kits", "category_label": "Center", "provenance": "example",
+        "points": [{"name": "Center A", "value": "45"}, {"name": "Center B", "value": "35"}, {"name": "Center C", "value": "20"}]},
+      "domain": {"minimum": "0", "maximum": "100", "step": "1", "unit": "kits"},
+      "representation": {"alt_text": "Center B received the most kits. Center C received 20 kits.", "long_description": "", "table": ""},
+      "tasks": [{"type": "maximum"}],
+      "options": {"tolerance": "0", "prefer_unique_alternative": false}
+    }
+  },
+  {
+    "id": "safe-abstention",
+    "title": "Vague wording",
+    "summary": "\u201cAbout\u201d and \u201cthey\u201d have no single checkable meaning.",
+    "teaches": "When text cannot be interpreted reliably, ParityProof gives no verdict.",
+    "request": {
+      "dataset": {"title": "Relief kits received by center", "chart_type": "bar", "unit": "kits", "category_label": "Center", "provenance": "example",
+        "points": [{"name": "Center A", "value": "45"}, {"name": "Center B", "value": "35"}, {"name": "Center C", "value": "20"}]},
+      "domain": {"minimum": "0", "maximum": "100", "step": "1", "unit": "kits"},
+      "representation": {"alt_text": "Center A received about half of the kits. They did better than expected.", "long_description": "", "table": ""},
+      "tasks": [{"type": "maximum"}],
+      "options": {"tolerance": "0", "prefer_unique_alternative": false}
+    }
+  },
+  {
+    "id": "incomplete-trend",
+    "title": "An incomplete trend",
+    "summary": "The endpoints are given, but not what happens between them.",
+    "teaches": "Start and end values do not establish a steady rise.",
+    "request": {
+      "dataset": {"title": "Monthly library visits", "chart_type": "line", "unit": "visits", "category_label": "Month", "provenance": "example",
+        "points": [{"name": "January", "value": "120"}, {"name": "February", "value": "150"}, {"name": "March", "value": "165"}, {"name": "April", "value": "190"}, {"name": "May", "value": "240"}]},
+      "domain": {"minimum": "0", "maximum": "500", "step": "1", "unit": "visits"},
+      "representation": {"alt_text": "Line chart of monthly library visits.", "long_description": "January recorded 120 visits. May recorded 240 visits. May recorded the highest value.", "table": ""},
+      "tasks": [{"type": "trend"}],
+      "options": {"tolerance": "0", "prefer_unique_alternative": false}
+    }
+  }
+]

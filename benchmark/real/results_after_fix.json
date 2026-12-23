@@ -1,0 +1,341 @@
+{
+ "source": "VisText test split, crowd-written captions",
+ "captions": 110,
+ "tasks": 440,
+ "frozen_files_changed_since_sampling": [
+  "backend/app/parsing/readings.py"
+ ],
+ "annotation_status": "AI-drafted; not independently audited by a person",
+ "labels": {
+  "determined": 98,
+  "ambiguous": 141,
+  "contradicted": 96,
+  "unclear": 105
+ },
+ "systems": {
+  "presence": {
+   "macro_f1": {
+    "value": 0.150885,
+    "ci95": [
+     0.124998,
+     0.177494
+    ]
+   },
+   "coverage": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "abstention": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "selective_risk": {
+    "value": 0.707463,
+    "ci95": [
+     0.637155,
+     0.769236
+    ]
+   },
+   "false_assurance": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "counts": {
+    "scored": 335,
+    "answered": 335,
+    "answered_wrong": 237,
+    "false_assurance": 237
+   },
+   "determined_on_unclear_tasks": 105
+  },
+  "keywords": {
+   "macro_f1": {
+    "value": 0.428355,
+    "ci95": [
+     0.380039,
+     0.468672
+    ]
+   },
+   "coverage": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "abstention": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "selective_risk": {
+    "value": 0.441791,
+    "ci95": [
+     0.362478,
+     0.533747
+    ]
+   },
+   "false_assurance": {
+    "value": 0.168776,
+    "ci95": [
+     0.121842,
+     0.217975
+    ]
+   },
+   "counts": {
+    "scored": 335,
+    "answered": 335,
+    "answered_wrong": 148,
+    "false_assurance": 40
+   },
+   "determined_on_unclear_tasks": 17
+  },
+  "strict": {
+   "macro_f1": {
+    "value": 0.018391,
+    "ci95": [
+     0.0,
+     0.052989
+    ]
+   },
+   "coverage": {
+    "value": 0.01194,
+    "ci95": [
+     0.0,
+     0.036147
+    ]
+   },
+   "abstention": {
+    "value": 0.98806,
+    "ci95": [
+     0.963853,
+     1.0
+    ]
+   },
+   "selective_risk": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "false_assurance": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "counts": {
+    "scored": 335,
+    "answered": 4,
+    "answered_wrong": 0,
+    "false_assurance": 0
+   },
+   "determined_on_unclear_tasks": 0
+  },
+  "single": {
+   "macro_f1": {
+    "value": 0.089548,
+    "ci95": [
+     0.0,
+     0.169614
+    ]
+   },
+   "coverage": {
+    "value": 0.047761,
+    "ci95": [
+     0.0,
+     0.100016
+    ]
+   },
+   "abstention": {
+    "value": 0.952239,
+    "ci95": [
+     0.899984,
+     1.0
+    ]
+   },
+   "selective_risk": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "false_assurance": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "counts": {
+    "scored": 335,
+    "answered": 16,
+    "answered_wrong": 0,
+    "false_assurance": 0
+   },
+   "determined_on_unclear_tasks": 0
+  },
+  "multi": {
+   "macro_f1": {
+    "value": 0.089548,
+    "ci95": [
+     0.0,
+     0.169614
+    ]
+   },
+   "coverage": {
+    "value": 0.047761,
+    "ci95": [
+     0.0,
+     0.100016
+    ]
+   },
+   "abstention": {
+    "value": 0.952239,
+    "ci95": [
+     0.899984,
+     1.0
+    ]
+   },
+   "selective_risk": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "false_assurance": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "counts": {
+    "scored": 335,
+    "answered": 16,
+    "answered_wrong": 0,
+    "false_assurance": 0
+   },
+   "determined_on_unclear_tasks": 0
+  },
+  "annotated": {
+   "macro_f1": {
+    "value": 0.916443,
+    "ci95": [
+     0.864656,
+     0.953101
+    ]
+   },
+   "coverage": {
+    "value": 0.871642,
+    "ci95": [
+     0.8,
+     0.925717
+    ]
+   },
+   "abstention": {
+    "value": 0.128358,
+    "ci95": [
+     0.074283,
+     0.2
+    ]
+   },
+   "selective_risk": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "false_assurance": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "counts": {
+    "scored": 335,
+    "answered": 292,
+    "answered_wrong": 0,
+    "false_assurance": 0
+   },
+   "determined_on_unclear_tasks": 0
+  }
+ },
+ "language_model": {
+  "status": "not evaluated: no spending limit was given",
+  "usage": null,
+  "model": null
+ },
+ "reading": {
+  "sentences": 222,
+  "with_claims": 206,
+  "expressible": 157,
+  "strict_read": 0,
+  "strict_correct": 0,
+  "multi_read": 14,
+  "multi_first_reading_matches": 14,
+  "multi_any_reading_matches": 14,
+  "read_without_annotated_claim": 0
+ },
+ "conditional_verdicts": {
+  "count": 6,
+  "by_label": {
+   "determined": 6,
+   "ambiguous": 0,
+   "contradicted": 0,
+   "unclear": 0
+  }
+ },
+ "interpretation_dependent": 8,
+ "solver_vs_oracle": {
+  "tasks": 268,
+  "agree": 268
+ },
+ "counterexamples": {
+  "found": 141,
+  "valid_by_oracle_check": 141
+ },
+ "repair": {
+  "partial": 8,
+  "repaired": 44
+ },
+ "latency_ms_per_caption": {
+  "strict": {
+   "median": 3.1,
+   "max": 739.0
+  },
+  "single": {
+   "median": 361.5,
+   "max": 1905.8
+  },
+  "multi": {
+   "median": 370.6,
+   "max": 2978.7
+  },
+  "annotated": {
+   "median": 9.4,
+   "max": 2324.9
+  },
+  "repair": {
+   "median": 2329.7,
+   "max": 10707.6
+  }
+ }
+}

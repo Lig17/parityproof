@@ -1,0 +1,4 @@
+task,question,category,original,alternative,changed
+t1,Which center has the highest value?,Center A,45,40,yes
+t1,Which center has the highest value?,Center B,35,40,yes
+t1,Which center has the highest value?,Center C,20,20,no

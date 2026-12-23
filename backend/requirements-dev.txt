@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest==9.2.0
+httpx==0.29.0
+ruff==0.17.8
+# Integer-programming oracle for the real-caption benchmark. Not needed by the application.
+scipy==1.17.1; python_version < "3.12"
+scipy==1.18.1; python_version >= "3.12"

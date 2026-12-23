@@ -1,0 +1,21 @@
+[project]
+name = "parityproof-backend"
+version = "1.0.0"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["slow: takes several seconds"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "C4"]
+ignore = ["B008", "UP007", "UP045", "S101", "I001", "B905", "C408"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "E501", "E702", "B023"]
+"app/parsing/readings.py" = ["E501"]  # sentence patterns read better unwrapped

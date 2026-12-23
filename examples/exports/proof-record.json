@@ -1,0 +1,572 @@
+{
+ "kind": "parityproof-robust-record",
+ "version": "0.2.0",
+ "created": "2026-12-23T03:08:48+00:00",
+ "dataset": {
+  "title": "Library visits in one day",
+  "chart_type": "bar",
+  "unit": "visits",
+  "category_label": "Library",
+  "points": [
+   {
+    "name": "North",
+    "value": "52"
+   },
+   {
+    "name": "South",
+    "value": "47"
+   },
+   {
+    "name": "East",
+    "value": "31"
+   },
+   {
+    "name": "West",
+    "value": "18"
+   }
+  ],
+  "provenance": "csv",
+  "confirmed": true
+ },
+ "domain": {
+  "minimum": "0",
+  "maximum": "100",
+  "step": "1",
+  "unit": "visits"
+ },
+ "representation": {
+  "alt_text": "North and South had the most visits. West had the lowest number of visits.",
+  "long_description": "",
+  "table": ""
+ },
+ "options": {
+  "tolerance": "0",
+  "timeout_ms": null,
+  "prefer_unique_alternative": false
+ },
+ "response": {
+  "audit_version": "0.2.0",
+  "solver": "Z3 5.5.0",
+  "readings": {
+   "method": "offline",
+   "model": null,
+   "sentences": [
+    {
+     "span": {
+      "source": "alt_text",
+      "start": 0,
+      "end": 36,
+      "text": "North and South had the most visits."
+     },
+     "readings": [
+      {
+       "label": "these are the top 2, in any order",
+       "constraints": [
+        {
+         "id": "",
+         "span": {
+          "source": "alt_text",
+          "start": 0,
+          "end": 36,
+          "text": "North and South had the most visits."
+         },
+         "origin": "offline_parser",
+         "type": "leading_set",
+         "kind": "max",
+         "entities": [
+          "North",
+          "South"
+         ]
+        }
+       ],
+       "assumptions": []
+      },
+      {
+       "label": "these tie exactly",
+       "constraints": [
+        {
+         "id": "",
+         "span": {
+          "source": "alt_text",
+          "start": 0,
+          "end": 36,
+          "text": "North and South had the most visits."
+         },
+         "origin": "offline_parser",
+         "type": "tied_extreme",
+         "kind": "max",
+         "entities": [
+          "North",
+          "South"
+         ]
+        }
+       ],
+       "assumptions": []
+      }
+     ],
+     "descriptive": false,
+     "dismissed": false,
+     "reason": null,
+     "detail": ""
+    },
+    {
+     "span": {
+      "source": "alt_text",
+      "start": 37,
+      "end": 74,
+      "text": "West had the lowest number of visits."
+     },
+     "readings": [
+      {
+       "label": "as written",
+       "constraints": [
+        {
+         "id": "",
+         "span": {
+          "source": "alt_text",
+          "start": 37,
+          "end": 74,
+          "text": "West had the lowest number of visits."
+         },
+         "origin": "offline_parser",
+         "type": "unique_extreme",
+         "kind": "min",
+         "entity": "West"
+        }
+       ],
+       "assumptions": []
+      }
+     ],
+     "descriptive": false,
+     "dismissed": false,
+     "reason": null,
+     "detail": ""
+    }
+   ],
+   "warnings": [],
+   "confirmed": false
+  },
+  "results": [
+   {
+    "task": {
+     "id": "t1",
+     "type": "maximum"
+    },
+    "question": "Which library has the highest value?",
+    "finding": "INTERPRETATION_DEPENDENT",
+    "explanation": "The verdict changes with how the text is read, so none is given.",
+    "original_answer": {
+     "kind": "entities",
+     "entities": [
+      "North"
+     ],
+     "value": "",
+     "text": "North"
+    },
+    "reasons": [],
+    "interpretations": [
+     {
+      "id": "i1",
+      "choices": [
+       0
+      ],
+      "labels": [
+       "these are the top 2, in any order"
+      ],
+      "constraints": [
+       {
+        "id": "c1",
+        "span": {
+         "source": "alt_text",
+         "start": 0,
+         "end": 36,
+         "text": "North and South had the most visits."
+        },
+        "origin": "offline_parser",
+        "type": "leading_set",
+        "kind": "max",
+        "entities": [
+         "North",
+         "South"
+        ]
+       },
+       {
+        "id": "c2",
+        "span": {
+         "source": "alt_text",
+         "start": 37,
+         "end": 74,
+         "text": "West had the lowest number of visits."
+        },
+        "origin": "offline_parser",
+        "type": "unique_extreme",
+        "kind": "min",
+        "entity": "West"
+       }
+      ],
+      "result": {
+       "task": {
+        "id": "t1",
+        "type": "maximum"
+       },
+       "question": "Which library has the highest value?",
+       "status": "AMBIGUOUS",
+       "solver_status": "sat",
+       "original_answer": {
+        "kind": "entities",
+        "entities": [
+         "North"
+        ],
+        "value": "",
+        "text": "North"
+       },
+       "explanation": "A different dataset satisfies every accessible statement but gives a different answer.",
+       "reasons": [],
+       "violated": [],
+       "witness": {
+        "values": [
+         {
+          "name": "North",
+          "value": "47"
+         },
+         {
+          "name": "South",
+          "value": "47"
+         },
+         {
+          "name": "East",
+          "value": "31"
+         },
+         {
+          "name": "West",
+          "value": "18"
+         }
+        ],
+        "changed": [
+         "North"
+        ],
+        "l1_distance": "5",
+        "minimality": "proven",
+        "minimality_scope": "among all answer-changing alternatives",
+        "l1_lower_bound": "5",
+        "tie_break": "complete",
+        "answer": {
+         "kind": "entities",
+         "entities": [
+          "North",
+          "South"
+         ],
+         "value": "",
+         "text": "Tie: North, South"
+        },
+        "verification": {
+         "valid": true,
+         "checks": [
+          {
+           "name": "same_categories",
+           "passed": true,
+           "detail": "categories match in chart order"
+          },
+          {
+           "name": "valid_domain",
+           "passed": true,
+           "detail": "all values in domain"
+          },
+          {
+           "name": "same_unit",
+           "passed": true,
+           "detail": "unit: visits"
+          },
+          {
+           "name": "satisfies_accessible_constraints",
+           "passed": true,
+           "detail": "2 constraint(s) hold"
+          },
+          {
+           "name": "original_satisfies_constraints",
+           "passed": true,
+           "detail": "source data satisfy the same constraints"
+          },
+          {
+           "name": "answer_changes",
+           "passed": true,
+           "detail": "North -> Tie: North, South"
+          },
+          {
+           "name": "l1_distance_matches",
+           "passed": true,
+           "detail": "recomputed 5"
+          }
+         ],
+         "verifier": "pure-python exact-rational evaluator (does not import Z3)"
+        }
+       },
+       "solver_checks": 15,
+       "elapsed_ms": 22.27
+      }
+     },
+     {
+      "id": "i2",
+      "choices": [
+       1
+      ],
+      "labels": [
+       "these tie exactly"
+      ],
+      "constraints": [
+       {
+        "id": "c1",
+        "span": {
+         "source": "alt_text",
+         "start": 0,
+         "end": 36,
+         "text": "North and South had the most visits."
+        },
+        "origin": "offline_parser",
+        "type": "tied_extreme",
+        "kind": "max",
+        "entities": [
+         "North",
+         "South"
+        ]
+       },
+       {
+        "id": "c2",
+        "span": {
+         "source": "alt_text",
+         "start": 37,
+         "end": 74,
+         "text": "West had the lowest number of visits."
+        },
+        "origin": "offline_parser",
+        "type": "unique_extreme",
+        "kind": "min",
+        "entity": "West"
+       }
+      ],
+      "result": {
+       "task": {
+        "id": "t1",
+        "type": "maximum"
+       },
+       "question": "Which library has the highest value?",
+       "status": "CONTRADICTED",
+       "solver_status": "not_run",
+       "original_answer": {
+        "kind": "entities",
+        "entities": [
+         "North"
+        ],
+        "value": "",
+        "text": "North"
+       },
+       "explanation": "1 statement(s) in the accessible content are false for the source data.",
+       "reasons": [],
+       "violated": [
+        {
+         "id": "c1",
+         "span": {
+          "source": "alt_text",
+          "start": 0,
+          "end": 36,
+          "text": "North and South had the most visits."
+         },
+         "origin": "offline_parser",
+         "type": "tied_extreme",
+         "kind": "max",
+         "entities": [
+          "North",
+          "South"
+         ]
+        }
+       ],
+       "witness": null,
+       "solver_checks": 0,
+       "elapsed_ms": 0.03
+      }
+     }
+    ],
+    "agreement": {
+     "AMBIGUOUS": 1,
+     "CONTRADICTED": 1
+    }
+   },
+   {
+    "task": {
+     "id": "t2",
+     "type": "minimum"
+    },
+    "question": "Which library has the lowest value?",
+    "finding": "INTERPRETATION_DEPENDENT",
+    "explanation": "The verdict changes with how the text is read, so none is given.",
+    "original_answer": {
+     "kind": "entities",
+     "entities": [
+      "West"
+     ],
+     "value": "",
+     "text": "West"
+    },
+    "reasons": [],
+    "interpretations": [
+     {
+      "id": "i1",
+      "choices": [
+       0
+      ],
+      "labels": [
+       "these are the top 2, in any order"
+      ],
+      "constraints": [
+       {
+        "id": "c1",
+        "span": {
+         "source": "alt_text",
+         "start": 0,
+         "end": 36,
+         "text": "North and South had the most visits."
+        },
+        "origin": "offline_parser",
+        "type": "leading_set",
+        "kind": "max",
+        "entities": [
+         "North",
+         "South"
+        ]
+       },
+       {
+        "id": "c2",
+        "span": {
+         "source": "alt_text",
+         "start": 37,
+         "end": 74,
+         "text": "West had the lowest number of visits."
+        },
+        "origin": "offline_parser",
+        "type": "unique_extreme",
+        "kind": "min",
+        "entity": "West"
+       }
+      ],
+      "result": {
+       "task": {
+        "id": "t2",
+        "type": "minimum"
+       },
+       "question": "Which library has the lowest value?",
+       "status": "DETERMINED",
+       "solver_status": "unsat",
+       "original_answer": {
+        "kind": "entities",
+        "entities": [
+         "West"
+        ],
+        "value": "",
+        "text": "West"
+       },
+       "explanation": "No dataset in the declared domain satisfies the accessible content and gives a different answer.",
+       "reasons": [],
+       "violated": [],
+       "witness": null,
+       "solver_checks": 1,
+       "elapsed_ms": 11.79
+      }
+     },
+     {
+      "id": "i2",
+      "choices": [
+       1
+      ],
+      "labels": [
+       "these tie exactly"
+      ],
+      "constraints": [
+       {
+        "id": "c1",
+        "span": {
+         "source": "alt_text",
+         "start": 0,
+         "end": 36,
+         "text": "North and South had the most visits."
+        },
+        "origin": "offline_parser",
+        "type": "tied_extreme",
+        "kind": "max",
+        "entities": [
+         "North",
+         "South"
+        ]
+       },
+       {
+        "id": "c2",
+        "span": {
+         "source": "alt_text",
+         "start": 37,
+         "end": 74,
+         "text": "West had the lowest number of visits."
+        },
+        "origin": "offline_parser",
+        "type": "unique_extreme",
+        "kind": "min",
+        "entity": "West"
+       }
+      ],
+      "result": {
+       "task": {
+        "id": "t2",
+        "type": "minimum"
+       },
+       "question": "Which library has the lowest value?",
+       "status": "CONTRADICTED",
+       "solver_status": "not_run",
+       "original_answer": {
+        "kind": "entities",
+        "entities": [
+         "West"
+        ],
+        "value": "",
+        "text": "West"
+       },
+       "explanation": "1 statement(s) in the accessible content are false for the source data.",
+       "reasons": [],
+       "violated": [
+        {
+         "id": "c1",
+         "span": {
+          "source": "alt_text",
+          "start": 0,
+          "end": 36,
+          "text": "North and South had the most visits."
+         },
+         "origin": "offline_parser",
+         "type": "tied_extreme",
+         "kind": "max",
+         "entities": [
+          "North",
+          "South"
+         ]
+        }
+       ],
+       "witness": null,
+       "solver_checks": 0,
+       "elapsed_ms": 0.06
+      }
+     }
+    ],
+    "agreement": {
+     "DETERMINED": 1,
+     "CONTRADICTED": 1
+    }
+   }
+  ],
+  "combinations": 2,
+  "limitations": [
+   "The listed interpretations may not include every meaning a reader could take from the text.",
+   "Agreement between interpretations is not evidence that any one of them is correct.",
+   "Results hold for the modelled constraints and the declared value domain, not for every possible reading of the text.",
+   "DETERMINED means Z3 found no answer-changing dataset. It relies on correct parsing and on Z3 itself, and is not independently re-proved.",
+   "This is a task-specific information check. It is not a WCAG conformance result and does not replace testing with blind and low-vision people."
+  ]
+ },
+ "sha256": "8a7adbc1169b89a466dbf4d42ea0f4039f4a8b33bc48e4bb7bdbaa8c07e9e8a3"
+}

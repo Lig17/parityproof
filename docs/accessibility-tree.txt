@@ -1,0 +1,63 @@
+- article "Which center has the highest value?":
+  - heading "Which center has the highest value? Ambiguous" [level=3]
+  - paragraph: A different dataset satisfies every accessible statement but gives a different answer.
+  - paragraph:
+    - text: "Answer from the source data:"
+    - strong: Center A
+  - group:
+    - text: "Read this result as text : Which center has the highest value?"
+    - list:
+      - listitem: "The question is: Which center has the highest value?"
+      - listitem: "The source chart answers: Center A."
+      - listitem: "The text was read as 2 statements: All values add up to 100; Center C alone is the lowest."
+      - listitem: "Now change the chart: Center A from 45 to 40; Center B from 35 to 40. Leave every other value as it is."
+      - listitem: "Every statement is still true, but the changed chart answers: Tie: Center A, Center B."
+      - listitem: A reader who has only the text cannot tell these two charts apart, so the text does not settle the question.
+      - listitem: The total change is 10 kits. Code that does not use the solver confirmed 7 of 7 checks.
+  - paragraph: Both charts fit the accessible content exactly, but they give different answers.
+  - figure "Original chart":
+    - text: Original chart
+    - 'img "Original chart. Bar chart, kits: Center A 45, Center B 35, Center C 20."'
+    - paragraph:
+      - text: "Answer:"
+      - strong: Center A
+  - figure "Alternative chart":
+    - text: Alternative chart
+    - 'img "Alternative chart. Bar chart, kits: Center A 40 (changed), Center B 40 (changed), Center C 20."'
+    - paragraph:
+      - text: "Answer:"
+      - strong: "Tie: Center A, Center B"
+  - table "Values side by side":
+    - caption: Values side by side
+    - rowgroup:
+      - row "Center Original Alternative":
+        - columnheader "Center"
+        - columnheader "Original"
+        - columnheader "Alternative"
+    - rowgroup:
+      - row "Center A 45 40 ◆ changed":
+        - rowheader "Center A"
+        - cell "45"
+        - cell "40 ◆ changed"
+      - row "Center B 35 40 ◆ changed":
+        - rowheader "Center B"
+        - cell "35"
+        - cell "40 ◆ changed"
+      - row "Center C 20 20":
+        - rowheader "Center C"
+        - cell "20"
+        - cell "20"
+  - heading "True of both charts" [level=4]
+  - list:
+    - listitem: All values add up to 100
+    - listitem: Center C alone is the lowest
+  - heading "Independently checked" [level=4]
+  - list:
+    - listitem: "Same categories : passed"
+    - listitem: "Values are allowed : passed"
+    - listitem: "Same unit : passed"
+    - listitem: "Every accessible statement is true of the alternative : passed"
+    - listitem: "Every accessible statement is true of the original : passed"
+    - listitem: "The answer changes : passed"
+    - listitem: "Total change is as reported : passed"
+  - paragraph: This is the smallest total change possible, 10 kits, among all answer-changing alternatives.

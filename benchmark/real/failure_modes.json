@@ -1,0 +1,27 @@
+{
+ "split": "VisText validation (development)",
+ "captions": 470,
+ "sentences": 1018,
+ "read": 86,
+ "captions_fully_read": 9,
+ "unread_by_category": {
+  "Superlative or rank in unsupported wording": 299,
+  "Trend over a loosely described period": 180,
+  "Other sentence with a number": 115,
+  "Pronoun or back-reference": 111,
+  "Derived measure (ratio, average, change, gap)": 105,
+  "No recognisable claim, opinion or fragment": 69,
+  "Comparison": 53
+ },
+ "unread_by_feature": {
+  "None of these": 422,
+  "Approximate quantities": 205,
+  "Units or scale": 203,
+  "Implicit comparisons": 138,
+  "Percentages": 96,
+  "Written numbers": 78,
+  "Ties": 32,
+  "Multi-series wording": 16
+ },
+ "method": "regular expressions, first match wins; approximate, not hand-labelled"
+}

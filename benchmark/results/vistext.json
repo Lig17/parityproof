@@ -1,0 +1,30 @@
+{
+  "source": "VisText test split (GPL-3.0, not redistributed)",
+  "url": "https://github.com/mitvis/vistext",
+  "captions_in_split": 1270,
+  "evaluated_captions": 488,
+  "selection": "bar charts whose flattened table is recovered exactly from axis tick names",
+  "caption_status_for_maximum": {
+    "UNVERIFIED": 487,
+    "AMBIGUOUS": 1
+  },
+  "sentences": {
+    "total": 1019,
+    "unresolved": 1014
+  },
+  "unresolved_reasons": {
+    "unsupported_semantics": 658,
+    "unresolved_reference": 92,
+    "ambiguous_unit": 90,
+    "ambiguous_quantity": 174
+  },
+  "abstention_rate": 0.998,
+  "contradictions_reported": [],
+  "table_control": {
+    "tasks": 976,
+    "statuses": {
+      "DETERMINED": 976
+    }
+  },
+  "note": "VisText has no answerability labels, so no accuracy is reported."
+}

@@ -1,0 +1,29 @@
+services:
+  parityproof:
+    build: .
+    ports:
+      - "127.0.0.1:${PARITYPROOF_PORT:-8000}:8000"
+    environment:
+      PARITYPROOF_SOLVER_TIMEOUT_MS: ${PARITYPROOF_SOLVER_TIMEOUT_MS:-5000}
+      PARITYPROOF_MAX_CONCURRENT_SOLVES: ${PARITYPROOF_MAX_CONCURRENT_SOLVES:-4}
+      PARITYPROOF_LLM_PROVIDER: ${PARITYPROOF_LLM_PROVIDER:-none}
+      PARITYPROOF_LLM_MODEL: ${PARITYPROOF_LLM_MODEL:-}
+      PARITYPROOF_LLM_EFFORT: ${PARITYPROOF_LLM_EFFORT:-medium}
+      PARITYPROOF_LLM_BUDGET_USD: ${PARITYPROOF_LLM_BUDGET_USD:-}
+      PARITYPROOF_LLM_LEDGER: /data/spending.json   # kept in a volume, so the cap survives restarts
+      PARITYPROOF_LLM_FREE_TIER: ${PARITYPROOF_LLM_FREE_TIER:-}
+      PARITYPROOF_OLLAMA_URL: ${PARITYPROOF_OLLAMA_URL:-http://host.docker.internal:11434}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    read_only: true
+    tmpfs: [/tmp]
+    volumes: ["spending:/data"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+    restart: unless-stopped
+
+volumes:
+  spending:

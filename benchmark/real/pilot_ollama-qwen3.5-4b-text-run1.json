@@ -1,0 +1,1689 @@
+{
+ "split": "VisText validation (development). Not a benchmark score: ten hand-picked captions.",
+ "annotation_status": "AI-drafted before any model call; not independently audited by a person",
+ "run": "2026-12-23T05:27:55+00:00",
+ "captions_finished": 10,
+ "scores": {
+  "offline": {
+   "macro_f1": 0.0,
+   "coverage": 0.0,
+   "abstention": 1.0,
+   "selective_risk": null,
+   "false_assurance": 0.0,
+   "scored": 25,
+   "answered": 0,
+   "correct": 0,
+   "wrong": 0,
+   "false_assurance_count": 0,
+   "sentence_outcomes": {
+    "correctly not read": 10,
+    "not read": 17
+   }
+  },
+  "llm_qa": {
+   "macro_f1": 0.0,
+   "coverage": 1.0,
+   "abstention": 0.0,
+   "selective_risk": 1.0,
+   "false_assurance": 0.0,
+   "scored": 25,
+   "answered": 25,
+   "correct": 0,
+   "wrong": 25,
+   "false_assurance_count": 0,
+   "sentence_outcomes": {}
+  },
+  "llm_single": {
+   "macro_f1": 0.0,
+   "coverage": 0.16,
+   "abstention": 0.84,
+   "selective_risk": 1.0,
+   "false_assurance": 0.0,
+   "scored": 25,
+   "answered": 4,
+   "correct": 0,
+   "wrong": 4,
+   "false_assurance_count": 0,
+   "sentence_outcomes": {
+    "correctly not read": 9,
+    "differs": 3,
+    "matches": 1,
+    "not read": 13,
+    "read, but the annotation says it cannot be fully expressed": 1
+   }
+  },
+  "llm_multi": {
+   "macro_f1": 0.1667,
+   "coverage": 0.48,
+   "abstention": 0.52,
+   "selective_risk": 0.6667,
+   "false_assurance": 0.0,
+   "scored": 25,
+   "answered": 12,
+   "correct": 4,
+   "wrong": 8,
+   "false_assurance_count": 0,
+   "sentence_outcomes": {
+    "correctly not read": 6,
+    "differs": 8,
+    "matches": 6,
+    "not read": 3,
+    "read, but the annotation says it cannot be fully expressed": 4
+   }
+  },
+  "llm_multi_first_only": {
+   "macro_f1": 0.1667,
+   "coverage": 0.48,
+   "abstention": 0.52,
+   "selective_risk": 0.6667,
+   "false_assurance": 0.0,
+   "scored": 25,
+   "answered": 12,
+   "correct": 4,
+   "wrong": 8,
+   "false_assurance_count": 0,
+   "sentence_outcomes": {}
+  }
+ },
+ "language_model": "evaluated",
+ "requested_model": "ollama/qwen3.5-4b-text",
+ "max_output_tokens": 3000,
+ "effort": "medium",
+ "usage_this_run": {
+  "calls": 21,
+  "cache_hits": 9,
+  "input_tokens": 55127,
+  "output_tokens": 6839,
+  "usd": 0.0,
+  "calls_without_usage": 0
+ },
+ "spent_total_usd": 0.0,
+ "cap_usd": 0.0,
+ "per_system": {
+  "llm_qa": {
+   "counterexamples": {
+    "found": 0,
+    "consistent_with_annotated_claims": 0
+   },
+   "repairs": {
+    "attempted": 0,
+    "complete": 0,
+    "checked": 0,
+    "valid": 0
+   },
+   "seconds": {
+    "median": 22.85,
+    "max": 22.85
+   },
+   "calls": 1,
+   "failed": 0,
+   "input_tokens": 754,
+   "output_tokens": 26,
+   "usd": 0.0
+  },
+  "llm_single": {
+   "counterexamples": {
+    "found": 0,
+    "consistent_with_annotated_claims": 0
+   },
+   "repairs": {
+    "attempted": 0,
+    "complete": 0,
+    "checked": 0,
+    "valid": 0
+   },
+   "seconds": {
+    "median": 78.74,
+    "max": 137.9
+   },
+   "calls": 10,
+   "failed": 0,
+   "input_tokens": 23952,
+   "output_tokens": 2981,
+   "usd": 0.0
+  },
+  "llm_multi": {
+   "counterexamples": {
+    "found": 4,
+    "consistent_with_annotated_claims": 3
+   },
+   "repairs": {
+    "attempted": 1,
+    "complete": 1,
+    "checked": 0,
+    "valid": 0
+   },
+   "seconds": {
+    "median": 99.57,
+    "max": 197.36
+   },
+   "calls": 10,
+   "failed": 0,
+   "input_tokens": 30421,
+   "output_tokens": 3832,
+   "usd": 0.0
+  }
+ },
+ "images": [],
+ "captions": [
+  {
+   "id": "1532_01",
+   "tests": "approximate quantities",
+   "tasks": [
+    "maximum",
+    "minimum",
+    "ordering",
+    "lookup"
+   ],
+   "labels": [
+    "unclear",
+    "unclear",
+    "unclear",
+    "unclear"
+   ],
+   "systems": {
+    "offline": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "seconds": 0.35,
+     "counterexamples": [],
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 1,
+       "outcome": "correctly not read",
+       "readings": 0
+      }
+     ]
+    },
+    "llm_qa": {
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "seconds": 0.0,
+     "calls": 0,
+     "from_cache": 1,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "usd": 0
+    },
+    "llm_single": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "counterexamples": [],
+     "seconds": 137.9,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 2431,
+     "output_tokens": 388,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "differs",
+       "readings": 1
+      },
+      {
+       "sentence": 1,
+       "outcome": "correctly not read",
+       "readings": 0
+      }
+     ],
+     "unresolved_reasons": [
+      "invalid_output",
+      "invalid_output",
+      "invalid_output",
+      "invalid_output"
+     ]
+    },
+    "llm_multi": {
+     "first_only": [
+      "ambiguous",
+      "ambiguous",
+      "ambiguous",
+      "ambiguous"
+     ],
+     "repair": {
+      "status": "repaired",
+      "valid": null
+     },
+     "pred": [
+      "ambiguous",
+      "ambiguous",
+      "ambiguous",
+      "ambiguous"
+     ],
+     "findings": [
+      "ROBUSTLY_AMBIGUOUS",
+      "ROBUSTLY_AMBIGUOUS",
+      "ROBUSTLY_AMBIGUOUS",
+      "ROBUSTLY_AMBIGUOUS"
+     ],
+     "counterexamples": [
+      true,
+      false,
+      true,
+      true
+     ],
+     "seconds": 169.89,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 3085,
+     "output_tokens": 436,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "differs",
+       "readings": 1
+      },
+      {
+       "sentence": 1,
+       "outcome": "read, but the annotation says it cannot be fully expressed",
+       "readings": 1
+      }
+     ],
+     "unresolved_reasons": []
+    },
+    "llm_multi_first_only": {
+     "pred": [
+      "ambiguous",
+      "ambiguous",
+      "ambiguous",
+      "ambiguous"
+     ]
+    }
+   }
+  },
+  {
+   "id": "3380_01",
+   "tests": "percentages; ties",
+   "tasks": [
+    "maximum",
+    "minimum",
+    "ordering",
+    "lookup"
+   ],
+   "labels": [
+    "determined",
+    "determined",
+    "determined",
+    "ambiguous"
+   ],
+   "systems": {
+    "offline": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "seconds": 0.13,
+     "counterexamples": [],
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 1,
+       "outcome": "not read",
+       "readings": 0
+      }
+     ]
+    },
+    "llm_qa": {
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "seconds": 0.0,
+     "calls": 0,
+     "from_cache": 1,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "usd": 0
+    },
+    "llm_single": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "counterexamples": [],
+     "seconds": 86.75,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 2335,
+     "output_tokens": 327,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 1,
+       "outcome": "differs",
+       "readings": 1
+      }
+     ],
+     "unresolved_reasons": [
+      "invalid_output",
+      "invalid_output",
+      "invalid_output",
+      "invalid_output",
+      "invalid_output",
+      "not_covered"
+     ]
+    },
+    "llm_multi": {
+     "first_only": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "findings": [
+      "ROBUSTLY_CONTRADICTED",
+      "ROBUSTLY_CONTRADICTED",
+      "ROBUSTLY_CONTRADICTED",
+      "ROBUSTLY_CONTRADICTED"
+     ],
+     "counterexamples": [],
+     "seconds": 75.62,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 2983,
+     "output_tokens": 266,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "differs",
+       "readings": 1
+      },
+      {
+       "sentence": 1,
+       "outcome": "differs",
+       "readings": 1
+      }
+     ],
+     "unresolved_reasons": []
+    },
+    "llm_multi_first_only": {
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ]
+    }
+   }
+  },
+  {
+   "id": "8780_01",
+   "tests": "implicit comparisons",
+   "tasks": [
+    "maximum",
+    "minimum",
+    "ordering",
+    "lookup"
+   ],
+   "labels": [
+    "determined",
+    "ambiguous",
+    "determined",
+    "ambiguous"
+   ],
+   "systems": {
+    "offline": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "seconds": 0.21,
+     "counterexamples": [],
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 1,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 2,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 3,
+       "outcome": "not read",
+       "readings": 0
+      }
+     ]
+    },
+    "llm_qa": {
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "seconds": 0.0,
+     "calls": 0,
+     "from_cache": 1,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "usd": 0
+    },
+    "llm_single": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "counterexamples": [],
+     "seconds": 77.07,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 2327,
+     "output_tokens": 273,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "matches",
+       "readings": 1
+      },
+      {
+       "sentence": 1,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 2,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 3,
+       "outcome": "not read",
+       "readings": 0
+      }
+     ],
+     "unresolved_reasons": [
+      "invalid_output",
+      "invalid_output",
+      "invalid_output",
+      "invalid_output",
+      "invalid_output"
+     ]
+    },
+    "llm_multi": {
+     "first_only": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "findings": [
+      "CONDITIONALLY_DETERMINED",
+      "UNVERIFIED",
+      "CONDITIONALLY_DETERMINED",
+      "UNVERIFIED"
+     ],
+     "counterexamples": [],
+     "seconds": 103.48,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 3000,
+     "output_tokens": 410,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "matches",
+       "readings": 1
+      },
+      {
+       "sentence": 1,
+       "outcome": "matches",
+       "readings": 1
+      },
+      {
+       "sentence": 2,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 3,
+       "outcome": "matches",
+       "readings": 1
+      }
+     ],
+     "unresolved_reasons": [
+      "invalid_output"
+     ]
+    },
+    "llm_multi_first_only": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ]
+    }
+   }
+  },
+  {
+   "id": "4677_01",
+   "tests": "units; counts",
+   "tasks": [
+    "maximum",
+    "minimum",
+    "ordering",
+    "lookup"
+   ],
+   "labels": [
+    "unclear",
+    "unclear",
+    "unclear",
+    "unclear"
+   ],
+   "systems": {
+    "offline": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "seconds": 0.38,
+     "counterexamples": [],
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 1,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 2,
+       "outcome": "correctly not read",
+       "readings": 0
+      },
+      {
+       "sentence": 3,
+       "outcome": "correctly not read",
+       "readings": 0
+      }
+     ]
+    },
+    "llm_qa": {
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "seconds": 0.0,
+     "calls": 0,
+     "from_cache": 1,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "usd": 0
+    },
+    "llm_single": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "counterexamples": [],
+     "seconds": 120.6,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 2437,
+     "output_tokens": 494,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 1,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 2,
+       "outcome": "correctly not read",
+       "readings": 0
+      },
+      {
+       "sentence": 3,
+       "outcome": "correctly not read",
+       "readings": 0
+      }
+     ],
+     "unresolved_reasons": [
+      "invalid_output",
+      "invalid_output",
+      "invalid_output",
+      "invalid_output"
+     ]
+    },
+    "llm_multi": {
+     "first_only": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "findings": [
+      "ROBUSTLY_CONTRADICTED",
+      "ROBUSTLY_CONTRADICTED",
+      "ROBUSTLY_CONTRADICTED",
+      "ROBUSTLY_CONTRADICTED"
+     ],
+     "counterexamples": [],
+     "seconds": 197.36,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 3097,
+     "output_tokens": 891,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "matches",
+       "readings": 1
+      },
+      {
+       "sentence": 1,
+       "outcome": "differs",
+       "readings": 1
+      },
+      {
+       "sentence": 2,
+       "outcome": "read, but the annotation says it cannot be fully expressed",
+       "readings": 1
+      },
+      {
+       "sentence": 3,
+       "outcome": "correctly not read",
+       "readings": 0
+      }
+     ],
+     "unresolved_reasons": [
+      "invalid_output"
+     ]
+    },
+    "llm_multi_first_only": {
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ]
+    }
+   }
+  },
+  {
+   "id": "6963_01",
+   "tests": "ratios; ties",
+   "tasks": [
+    "maximum",
+    "minimum",
+    "ordering",
+    "lookup"
+   ],
+   "labels": [
+    "determined",
+    "determined",
+    "determined",
+    "unclear"
+   ],
+   "systems": {
+    "offline": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "seconds": 0.15,
+     "counterexamples": [],
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "correctly not read",
+       "readings": 0
+      }
+     ]
+    },
+    "llm_qa": {
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "determined"
+     ],
+     "seconds": 0.0,
+     "calls": 0,
+     "from_cache": 1,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "usd": 0
+    },
+    "llm_single": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "counterexamples": [],
+     "seconds": 68.99,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 2331,
+     "output_tokens": 240,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "read, but the annotation says it cannot be fully expressed",
+       "readings": 1
+      }
+     ],
+     "unresolved_reasons": [
+      "invalid_output",
+      "invalid_output",
+      "invalid_output"
+     ]
+    },
+    "llm_multi": {
+     "first_only": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "findings": [
+      "UNVERIFIED",
+      "UNVERIFIED",
+      "UNVERIFIED",
+      "UNVERIFIED"
+     ],
+     "counterexamples": [],
+     "seconds": 57.36,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 2981,
+     "output_tokens": 161,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "correctly not read",
+       "readings": 0
+      }
+     ],
+     "unresolved_reasons": [
+      "invalid_output"
+     ]
+    },
+    "llm_multi_first_only": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ]
+    }
+   }
+  },
+  {
+   "id": "7808_01",
+   "tests": "multi-series charts",
+   "tasks": [
+    "maximum",
+    "minimum",
+    "ordering",
+    "lookup"
+   ],
+   "labels": [
+    "unclear",
+    "unclear",
+    "unclear",
+    "unclear"
+   ],
+   "systems": {
+    "offline": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "seconds": 0.22,
+     "counterexamples": [],
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "correctly not read",
+       "readings": 0
+      },
+      {
+       "sentence": 1,
+       "outcome": "correctly not read",
+       "readings": 0
+      },
+      {
+       "sentence": 2,
+       "outcome": "correctly not read",
+       "readings": 0
+      },
+      {
+       "sentence": 3,
+       "outcome": "correctly not read",
+       "readings": 0
+      },
+      {
+       "sentence": 4,
+       "outcome": "correctly not read",
+       "readings": 0
+      }
+     ]
+    },
+    "llm_qa": {
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "seconds": 0.0,
+     "calls": 0,
+     "from_cache": 1,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "usd": 0
+    },
+    "llm_single": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "counterexamples": [],
+     "seconds": 77.16,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 2609,
+     "output_tokens": 240,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "correctly not read",
+       "readings": 0
+      },
+      {
+       "sentence": 1,
+       "outcome": "correctly not read",
+       "readings": 0
+      },
+      {
+       "sentence": 2,
+       "outcome": "correctly not read",
+       "readings": 0
+      },
+      {
+       "sentence": 3,
+       "outcome": "correctly not read",
+       "readings": 0
+      },
+      {
+       "sentence": 4,
+       "outcome": "correctly not read",
+       "readings": 0
+      }
+     ],
+     "unresolved_reasons": [
+      "invalid_output",
+      "invalid_output",
+      "invalid_output",
+      "invalid_output",
+      "invalid_output",
+      "invalid_output",
+      "not_covered",
+      "not_covered",
+      "not_covered",
+      "not_covered",
+      "not_covered"
+     ]
+    },
+    "llm_multi": {
+     "first_only": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "findings": [
+      "ROBUSTLY_CONTRADICTED",
+      "ROBUSTLY_CONTRADICTED",
+      "ROBUSTLY_CONTRADICTED",
+      "ROBUSTLY_CONTRADICTED"
+     ],
+     "counterexamples": [],
+     "seconds": 145.23,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 3167,
+     "output_tokens": 602,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "correctly not read",
+       "readings": 0
+      },
+      {
+       "sentence": 1,
+       "outcome": "correctly not read",
+       "readings": 0
+      },
+      {
+       "sentence": 2,
+       "outcome": "correctly not read",
+       "readings": 0
+      },
+      {
+       "sentence": 3,
+       "outcome": "read, but the annotation says it cannot be fully expressed",
+       "readings": 1
+      },
+      {
+       "sentence": 4,
+       "outcome": "read, but the annotation says it cannot be fully expressed",
+       "readings": 1
+      }
+     ],
+     "unresolved_reasons": [
+      "invalid_output",
+      "invalid_output"
+     ]
+    },
+    "llm_multi_first_only": {
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2592_02",
+   "tests": "numbers written in full",
+   "tasks": [
+    "maximum",
+    "minimum",
+    "ordering",
+    "lookup"
+   ],
+   "labels": [
+    "determined",
+    "ambiguous",
+    "determined",
+    "ambiguous"
+   ],
+   "systems": {
+    "offline": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "seconds": 0.12,
+     "counterexamples": [],
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 1,
+       "outcome": "not read",
+       "readings": 0
+      }
+     ]
+    },
+    "llm_qa": {
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "seconds": 0.0,
+     "calls": 0,
+     "from_cache": 1,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "usd": 0
+    },
+    "llm_single": {
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "counterexamples": [],
+     "seconds": 68.23,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 2372,
+     "output_tokens": 257,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "differs",
+       "readings": 1
+      },
+      {
+       "sentence": 1,
+       "outcome": "not read",
+       "readings": 0
+      }
+     ],
+     "unresolved_reasons": [
+      "invalid_output",
+      "invalid_output",
+      "not_covered"
+     ]
+    },
+    "llm_multi": {
+     "first_only": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "findings": [
+      "ROBUSTLY_CONTRADICTED",
+      "ROBUSTLY_CONTRADICTED",
+      "ROBUSTLY_CONTRADICTED",
+      "ROBUSTLY_CONTRADICTED"
+     ],
+     "counterexamples": [],
+     "seconds": 87.7,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 3034,
+     "output_tokens": 331,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 1,
+       "outcome": "differs",
+       "readings": 1
+      }
+     ],
+     "unresolved_reasons": [
+      "invalid_output"
+     ]
+    },
+    "llm_multi_first_only": {
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ]
+    }
+   }
+  },
+  {
+   "id": "1078_03",
+   "tests": "zero as an absence",
+   "tasks": [
+    "maximum",
+    "minimum",
+    "ordering",
+    "lookup"
+   ],
+   "labels": [
+    "ambiguous",
+    "ambiguous",
+    "ambiguous",
+    "ambiguous"
+   ],
+   "systems": {
+    "offline": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "seconds": 0.09,
+     "counterexamples": [],
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "not read",
+       "readings": 0
+      }
+     ]
+    },
+    "llm_qa": {
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "seconds": 0.0,
+     "calls": 0,
+     "from_cache": 1,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "usd": 0
+    },
+    "llm_single": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "counterexamples": [],
+     "seconds": 88.4,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 2317,
+     "output_tokens": 380,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "not read",
+       "readings": 0
+      }
+     ],
+     "unresolved_reasons": [
+      "invalid_output",
+      "invalid_output",
+      "invalid_output",
+      "invalid_output",
+      "invalid_output",
+      "invalid_output"
+     ]
+    },
+    "llm_multi": {
+     "first_only": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "findings": [
+      "UNVERIFIED",
+      "UNVERIFIED",
+      "UNVERIFIED",
+      "UNVERIFIED"
+     ],
+     "counterexamples": [],
+     "seconds": 54.2,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 2960,
+     "output_tokens": 160,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "not read",
+       "readings": 0
+      }
+     ],
+     "unresolved_reasons": [
+      "ambiguous_quantity"
+     ]
+    },
+    "llm_multi_first_only": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ]
+    }
+   }
+  },
+  {
+   "id": "2872_01",
+   "tests": "approximate ratios",
+   "tasks": [
+    "maximum",
+    "minimum",
+    "ordering",
+    "lookup"
+   ],
+   "labels": [
+    "determined",
+    "unclear",
+    "determined",
+    "unclear"
+   ],
+   "systems": {
+    "offline": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "seconds": 0.2,
+     "counterexamples": [],
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 1,
+       "outcome": "correctly not read",
+       "readings": 0
+      }
+     ]
+    },
+    "llm_qa": {
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "seconds": 0.0,
+     "calls": 0,
+     "from_cache": 1,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "usd": 0
+    },
+    "llm_single": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "counterexamples": [],
+     "seconds": 35.3,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 2343,
+     "output_tokens": 79,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 1,
+       "outcome": "correctly not read",
+       "readings": 0
+      }
+     ],
+     "unresolved_reasons": [
+      "invalid_output",
+      "invalid_output"
+     ]
+    },
+    "llm_multi": {
+     "first_only": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "findings": [
+      "CONDITIONALLY_DETERMINED",
+      "UNVERIFIED",
+      "UNVERIFIED",
+      "UNVERIFIED"
+     ],
+     "counterexamples": [],
+     "seconds": 61.35,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 2989,
+     "output_tokens": 195,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "matches",
+       "readings": 1
+      },
+      {
+       "sentence": 1,
+       "outcome": "correctly not read",
+       "readings": 0
+      }
+     ],
+     "unresolved_reasons": [
+      "invalid_output"
+     ]
+    },
+    "llm_multi_first_only": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ]
+    }
+   }
+  },
+  {
+   "id": "3843_01",
+   "tests": "unsupported statements; a false count",
+   "tasks": [
+    "maximum",
+    "minimum",
+    "ordering",
+    "lookup"
+   ],
+   "labels": [
+    "contradicted",
+    "contradicted",
+    "contradicted",
+    "contradicted"
+   ],
+   "systems": {
+    "offline": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "seconds": 0.14,
+     "counterexamples": [],
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 1,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 2,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 3,
+       "outcome": "not read",
+       "readings": 0
+      }
+     ]
+    },
+    "llm_qa": {
+     "pred": [
+      "ambiguous",
+      "ambiguous",
+      "ambiguous",
+      "ambiguous"
+     ],
+     "seconds": 22.85,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 754,
+     "output_tokens": 26,
+     "usd": 0.0
+    },
+    "llm_single": {
+     "pred": [
+      "abstain",
+      "abstain",
+      "abstain",
+      "abstain"
+     ],
+     "counterexamples": [],
+     "seconds": 78.74,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 2450,
+     "output_tokens": 303,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 1,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 2,
+       "outcome": "not read",
+       "readings": 0
+      },
+      {
+       "sentence": 3,
+       "outcome": "not read",
+       "readings": 0
+      }
+     ],
+     "unresolved_reasons": [
+      "invalid_output",
+      "invalid_output",
+      "invalid_output",
+      "invalid_output",
+      "invalid_output",
+      "invalid_output"
+     ]
+    },
+    "llm_multi": {
+     "first_only": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ],
+     "findings": [
+      "ROBUSTLY_CONTRADICTED",
+      "ROBUSTLY_CONTRADICTED",
+      "ROBUSTLY_CONTRADICTED",
+      "ROBUSTLY_CONTRADICTED"
+     ],
+     "counterexamples": [],
+     "seconds": 99.57,
+     "calls": 1,
+     "from_cache": 0,
+     "model": "ollama/qwen3.5-4b-text",
+     "input_tokens": 3125,
+     "output_tokens": 380,
+     "usd": 0.0,
+     "reading": [
+      {
+       "sentence": 0,
+       "outcome": "differs",
+       "readings": 1
+      },
+      {
+       "sentence": 1,
+       "outcome": "matches",
+       "readings": 1
+      },
+      {
+       "sentence": 2,
+       "outcome": "differs",
+       "readings": 1
+      },
+      {
+       "sentence": 3,
+       "outcome": "differs",
+       "readings": 1
+      }
+     ],
+     "unresolved_reasons": []
+    },
+    "llm_multi_first_only": {
+     "pred": [
+      "contradicted",
+      "contradicted",
+      "contradicted",
+      "contradicted"
+     ]
+    }
+   }
+  }
+ ]
+}

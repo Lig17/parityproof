@@ -1,0 +1,6 @@
+task,question,category,original,alternative,changed
+t1,What is the overall trend?,January,120,120,no
+t1,What is the overall trend?,February,150,150,no
+t1,What is the overall trend?,March,165,150,yes
+t1,What is the overall trend?,April,190,190,no
+t1,What is the overall trend?,May,240,240,no

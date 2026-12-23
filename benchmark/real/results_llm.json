@@ -1,0 +1,601 @@
+{
+ "source": "VisText test split, crowd-written captions",
+ "captions": 10,
+ "tasks": 40,
+ "frozen_files_changed_since_sampling": [
+  "backend/app/parsing/readings.py",
+  "backend/app/parsing/offline.py",
+  "backend/app/parsing/llm_readings.py",
+  "backend/app/parsing/llm.py"
+ ],
+ "annotation_status": "AI-drafted; not independently audited by a person",
+ "labels": {
+  "determined": 9,
+  "ambiguous": 10,
+  "contradicted": 8,
+  "unclear": 13
+ },
+ "systems": {
+  "presence": {
+   "macro_f1": {
+    "value": 0.166667,
+    "ci95": [
+     0.078431,
+     0.262626
+    ]
+   },
+   "coverage": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "abstention": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "selective_risk": {
+    "value": 0.666667,
+    "ci95": [
+     0.35,
+     0.866667
+    ]
+   },
+   "false_assurance": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "counts": {
+    "scored": 27,
+    "answered": 27,
+    "answered_wrong": 18,
+    "false_assurance": 18
+   },
+   "determined_on_unclear_tasks": 13
+  },
+  "keywords": {
+   "macro_f1": {
+    "value": 0.437276,
+    "ci95": [
+     0.236091,
+     0.56109
+    ]
+   },
+   "coverage": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "abstention": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "selective_risk": {
+    "value": 0.444444,
+    "ci95": [
+     0.159947,
+     0.760048
+    ]
+   },
+   "false_assurance": {
+    "value": 0.055556,
+    "ci95": [
+     0.0,
+     0.166667
+    ]
+   },
+   "counts": {
+    "scored": 27,
+    "answered": 27,
+    "answered_wrong": 12,
+    "false_assurance": 1
+   },
+   "determined_on_unclear_tasks": 3
+  },
+  "strict": {
+   "macro_f1": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "coverage": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "abstention": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "selective_risk": {
+    "value": null,
+    "ci95": null
+   },
+   "false_assurance": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "counts": {
+    "scored": 27,
+    "answered": 0,
+    "answered_wrong": 0,
+    "false_assurance": 0
+   },
+   "determined_on_unclear_tasks": 0
+  },
+  "single": {
+   "macro_f1": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "coverage": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "abstention": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "selective_risk": {
+    "value": null,
+    "ci95": null
+   },
+   "false_assurance": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "counts": {
+    "scored": 27,
+    "answered": 0,
+    "answered_wrong": 0,
+    "false_assurance": 0
+   },
+   "determined_on_unclear_tasks": 0
+  },
+  "multi": {
+   "macro_f1": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "coverage": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "abstention": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "selective_risk": {
+    "value": null,
+    "ci95": null
+   },
+   "false_assurance": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "counts": {
+    "scored": 27,
+    "answered": 0,
+    "answered_wrong": 0,
+    "false_assurance": 0
+   },
+   "determined_on_unclear_tasks": 0
+  },
+  "annotated": {
+   "macro_f1": {
+    "value": 0.787879,
+    "ci95": [
+     0.333333,
+     0.933333
+    ]
+   },
+   "coverage": {
+    "value": 0.740741,
+    "ci95": [
+     0.4,
+     0.941176
+    ]
+   },
+   "abstention": {
+    "value": 0.259259,
+    "ci95": [
+     0.058824,
+     0.6
+    ]
+   },
+   "selective_risk": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "false_assurance": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "counts": {
+    "scored": 27,
+    "answered": 20,
+    "answered_wrong": 0,
+    "false_assurance": 0
+   },
+   "determined_on_unclear_tasks": 0
+  },
+  "llm_qa": {
+   "macro_f1": {
+    "value": 0.420455,
+    "ci95": [
+     0.146995,
+     0.61808
+    ]
+   },
+   "coverage": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "abstention": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "selective_risk": {
+    "value": 0.555556,
+    "ci95": [
+     0.28,
+     0.812558
+    ]
+   },
+   "false_assurance": {
+    "value": 0.222222,
+    "ci95": [
+     0.0,
+     0.666667
+    ]
+   },
+   "counts": {
+    "scored": 27,
+    "answered": 27,
+    "answered_wrong": 15,
+    "false_assurance": 4
+   },
+   "determined_on_unclear_tasks": 4
+  },
+  "llm_single": {
+   "macro_f1": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "coverage": {
+    "value": 0.148148,
+    "ci95": [
+     0.0,
+     0.380952
+    ]
+   },
+   "abstention": {
+    "value": 0.851852,
+    "ci95": [
+     0.619048,
+     1.0
+    ]
+   },
+   "selective_risk": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "false_assurance": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "counts": {
+    "scored": 27,
+    "answered": 4,
+    "answered_wrong": 4,
+    "false_assurance": 0
+   },
+   "determined_on_unclear_tasks": 0
+  },
+  "llm_multi": {
+   "macro_f1": {
+    "value": 0.549451,
+    "ci95": [
+     0.121123,
+     0.842544
+    ]
+   },
+   "coverage": {
+    "value": 0.481481,
+    "ci95": [
+     0.161205,
+     0.846154
+    ]
+   },
+   "abstention": {
+    "value": 0.518519,
+    "ci95": [
+     0.153846,
+     0.838795
+    ]
+   },
+   "selective_risk": {
+    "value": 0.153846,
+    "ci95": [
+     0.0,
+     0.6
+    ]
+   },
+   "false_assurance": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "counts": {
+    "scored": 27,
+    "answered": 13,
+    "answered_wrong": 2,
+    "false_assurance": 0
+   },
+   "determined_on_unclear_tasks": 0
+  },
+  "llm_multi_first_only": {
+   "macro_f1": {
+    "value": 0.549451,
+    "ci95": [
+     0.121123,
+     0.842544
+    ]
+   },
+   "coverage": {
+    "value": 0.481481,
+    "ci95": [
+     0.161205,
+     0.846154
+    ]
+   },
+   "abstention": {
+    "value": 0.518519,
+    "ci95": [
+     0.153846,
+     0.838795
+    ]
+   },
+   "selective_risk": {
+    "value": 0.153846,
+    "ci95": [
+     0.0,
+     0.6
+    ]
+   },
+   "false_assurance": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "counts": {
+    "scored": 27,
+    "answered": 13,
+    "answered_wrong": 2,
+    "false_assurance": 0
+   },
+   "determined_on_unclear_tasks": 0
+  }
+ },
+ "language_model": {
+  "status": "evaluated",
+  "usage": {
+   "calls": 0,
+   "cache_hits": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "usd": 0,
+   "calls_without_usage": 0
+  },
+  "reader_files_changed_since_pilot": [],
+  "model": "qwen3.5-4b-text",
+  "per_system": {
+   "llm_qa": {
+    "counterexamples": {
+     "found": 0,
+     "consistent_with_annotated_claims": 0
+    },
+    "repairs": {
+     "attempted": 0,
+     "complete": 0,
+     "checked": 0,
+     "valid": 0
+    },
+    "seconds": {
+     "median": 19.81,
+     "max": 31.62
+    },
+    "calls": 10,
+    "failed": 0,
+    "input_tokens": 6602,
+    "output_tokens": 291,
+    "usd": 0.0
+   },
+   "llm_single": {
+    "counterexamples": {
+     "found": 0,
+     "consistent_with_annotated_claims": 0
+    },
+    "repairs": {
+     "attempted": 0,
+     "complete": 0,
+     "checked": 0,
+     "valid": 0
+    },
+    "seconds": {
+     "median": 81.34,
+     "max": 131.2
+    },
+    "calls": 10,
+    "failed": 0,
+    "input_tokens": 24278,
+    "output_tokens": 1890,
+    "usd": 0.0
+   },
+   "llm_multi": {
+    "counterexamples": {
+     "found": 8,
+     "consistent_with_annotated_claims": 8
+    },
+    "repairs": {
+     "attempted": 3,
+     "complete": 3,
+     "checked": 1,
+     "valid": 1
+    },
+    "seconds": {
+     "median": 82.9,
+     "max": 158.85
+    },
+    "calls": 10,
+    "failed": 0,
+    "input_tokens": 31176,
+    "output_tokens": 2684,
+    "usd": 0.0
+   }
+  }
+ },
+ "reading": {
+  "sentences": 22,
+  "with_claims": 21,
+  "expressible": 14,
+  "strict_read": 0,
+  "strict_correct": 0,
+  "multi_read": 0,
+  "multi_first_reading_matches": 0,
+  "multi_any_reading_matches": 0,
+  "read_without_annotated_claim": 0
+ },
+ "conditional_verdicts": {
+  "count": 0,
+  "by_label": {
+   "determined": 0,
+   "ambiguous": 0,
+   "contradicted": 0,
+   "unclear": 0
+  }
+ },
+ "interpretation_dependent": 0,
+ "solver_vs_oracle": {
+  "tasks": 16,
+  "agree": 16
+ },
+ "counterexamples": {
+  "found": 10,
+  "valid_by_oracle_check": 10
+ },
+ "counterexamples_from_readers": {
+  "strict": {
+   "found": 0,
+   "consistent_with_annotated_claims": 0
+  },
+  "single": {
+   "found": 0,
+   "consistent_with_annotated_claims": 0
+  },
+  "multi": {
+   "found": 0,
+   "consistent_with_annotated_claims": 0
+  }
+ },
+ "repair": {
+  "repaired": 3
+ },
+ "repair_check": {
+  "complete_repairs_checked_by_oracle": 3,
+  "valid": 3
+ },
+ "latency_ms_per_caption": {
+  "strict": {
+   "median": 2.3,
+   "max": 4.9
+  },
+  "single": {
+   "median": 219.2,
+   "max": 432.7
+  },
+  "multi": {
+   "median": 232.0,
+   "max": 478.8
+  },
+  "annotated": {
+   "median": 2.5,
+   "max": 651.3
+  },
+  "repair": {
+   "median": 1518.4,
+   "max": 2065.6
+  }
+ }
+}

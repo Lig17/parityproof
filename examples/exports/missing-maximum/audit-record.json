@@ -1,0 +1,371 @@
+{
+  "record_type": "parityproof.audit",
+  "parityproof_version": "1.0.0",
+  "generated_at": "2026-12-23T11:47:55+00:00",
+  "solver": "Z3 5.5.0",
+  "parser": {
+    "method": "offline",
+    "language_model": null
+  },
+  "audit": {
+    "audit_version": "1.0.0",
+    "solver": "Z3 5.5.0",
+    "parse": {
+      "method": "offline",
+      "model": null,
+      "constraints": [
+        {
+          "id": "c1",
+          "span": {
+            "source": "alt_text",
+            "start": 0,
+            "end": 53,
+            "text": "Three community centers received a total of 100 kits."
+          },
+          "origin": "offline_parser",
+          "type": "total",
+          "value": "100"
+        },
+        {
+          "id": "c2",
+          "span": {
+            "source": "alt_text",
+            "start": 54,
+            "end": 83,
+            "text": "Center C received the fewest."
+          },
+          "origin": "offline_parser",
+          "type": "unique_extreme",
+          "kind": "min",
+          "entity": "Center C"
+        }
+      ],
+      "unresolved": [],
+      "descriptive": [],
+      "dismissed": [],
+      "warnings": [],
+      "confirmed": false
+    },
+    "dataset": {
+      "title": "Relief kits received by center",
+      "chart_type": "bar",
+      "unit": "kits",
+      "category_label": "Center",
+      "points": [
+        {
+          "name": "Center A",
+          "value": "45"
+        },
+        {
+          "name": "Center B",
+          "value": "35"
+        },
+        {
+          "name": "Center C",
+          "value": "20"
+        }
+      ],
+      "provenance": "example",
+      "confirmed": true
+    },
+    "domain": {
+      "minimum": "0",
+      "maximum": "100",
+      "step": "1",
+      "unit": "kits"
+    },
+    "representation": {
+      "alt_text": "Three community centers received a total of 100 kits. Center C received the fewest.",
+      "long_description": "",
+      "table": ""
+    },
+    "options": {
+      "tolerance": "0",
+      "timeout_ms": null,
+      "prefer_unique_alternative": false
+    },
+    "results": [
+      {
+        "task": {
+          "id": "t1",
+          "type": "maximum"
+        },
+        "question": "Which center has the highest value?",
+        "status": "AMBIGUOUS",
+        "solver_status": "sat",
+        "original_answer": {
+          "kind": "entities",
+          "entities": [
+            "Center A"
+          ],
+          "value": "",
+          "text": "Center A"
+        },
+        "explanation": "A different dataset satisfies every accessible statement but gives a different answer.",
+        "reasons": [],
+        "violated": [],
+        "witness": {
+          "values": [
+            {
+              "name": "Center A",
+              "value": "40"
+            },
+            {
+              "name": "Center B",
+              "value": "40"
+            },
+            {
+              "name": "Center C",
+              "value": "20"
+            }
+          ],
+          "changed": [
+            "Center A",
+            "Center B"
+          ],
+          "l1_distance": "10",
+          "minimality": "proven",
+          "minimality_scope": "among all answer-changing alternatives",
+          "l1_lower_bound": "10",
+          "tie_break": "complete",
+          "answer": {
+            "kind": "entities",
+            "entities": [
+              "Center A",
+              "Center B"
+            ],
+            "value": "",
+            "text": "Tie: Center A, Center B"
+          },
+          "verification": {
+            "valid": true,
+            "checks": [
+              {
+                "name": "same_categories",
+                "passed": true,
+                "detail": "categories match in chart order"
+              },
+              {
+                "name": "valid_domain",
+                "passed": true,
+                "detail": "all values in domain"
+              },
+              {
+                "name": "same_unit",
+                "passed": true,
+                "detail": "unit: kits"
+              },
+              {
+                "name": "satisfies_accessible_constraints",
+                "passed": true,
+                "detail": "2 constraint(s) hold"
+              },
+              {
+                "name": "original_satisfies_constraints",
+                "passed": true,
+                "detail": "source data satisfy the same constraints"
+              },
+              {
+                "name": "answer_changes",
+                "passed": true,
+                "detail": "Center A -> Tie: Center A, Center B"
+              },
+              {
+                "name": "l1_distance_matches",
+                "passed": true,
+                "detail": "recomputed 10"
+              }
+            ],
+            "verifier": "pure-python exact-rational evaluator (does not import Z3)"
+          }
+        },
+        "solver_checks": 18,
+        "elapsed_ms": 73.88
+      }
+    ],
+    "limitations": [
+      "Results hold for the modelled constraints and the declared value domain, not for every possible reading of the text.",
+      "DETERMINED means Z3 found no answer-changing dataset. It relies on correct parsing and on Z3 itself, and is not independently re-proved.",
+      "This is a task-specific information check. It is not a WCAG conformance result and does not replace testing with blind and low-vision people."
+    ]
+  },
+  "repair": {
+    "status": "repaired",
+    "message": "Every selected task is determined after repair.",
+    "additions": [
+      {
+        "text": "Center A exceeds Center B.",
+        "constraint": {
+          "id": "c1",
+          "span": {
+            "source": "repair",
+            "start": 0,
+            "end": 26,
+            "text": "Center A exceeds Center B."
+          },
+          "origin": "repair",
+          "left": "Center A",
+          "right": "Center B",
+          "type": "compare",
+          "op": ">"
+        },
+        "supporting_data": [
+          {
+            "name": "Center A",
+            "value": "45"
+          },
+          {
+            "name": "Center B",
+            "value": "35"
+          }
+        ],
+        "resolves": [
+          "t1"
+        ],
+        "jointly_resolves": [],
+        "words": 5
+      }
+    ],
+    "corrections": [],
+    "proposed": {
+      "alt_text": "Three community centers received a total of 100 kits. Center C received the fewest. Center A exceeds Center B.",
+      "long_description": "",
+      "table": ""
+    },
+    "before": [
+      {
+        "task": {
+          "id": "t1",
+          "type": "maximum"
+        },
+        "question": "Which center has the highest value?",
+        "status": "AMBIGUOUS",
+        "solver_status": "sat",
+        "original_answer": {
+          "kind": "entities",
+          "entities": [
+            "Center A"
+          ],
+          "value": "",
+          "text": "Center A"
+        },
+        "explanation": "A different dataset satisfies every accessible statement but gives a different answer.",
+        "reasons": [],
+        "violated": [],
+        "witness": {
+          "values": [
+            {
+              "name": "Center A",
+              "value": "40"
+            },
+            {
+              "name": "Center B",
+              "value": "40"
+            },
+            {
+              "name": "Center C",
+              "value": "20"
+            }
+          ],
+          "changed": [
+            "Center A",
+            "Center B"
+          ],
+          "l1_distance": "10",
+          "minimality": "proven",
+          "minimality_scope": "among all answer-changing alternatives",
+          "l1_lower_bound": "10",
+          "tie_break": "complete",
+          "answer": {
+            "kind": "entities",
+            "entities": [
+              "Center A",
+              "Center B"
+            ],
+            "value": "",
+            "text": "Tie: Center A, Center B"
+          },
+          "verification": {
+            "valid": true,
+            "checks": [
+              {
+                "name": "same_categories",
+                "passed": true,
+                "detail": "categories match in chart order"
+              },
+              {
+                "name": "valid_domain",
+                "passed": true,
+                "detail": "all values in domain"
+              },
+              {
+                "name": "same_unit",
+                "passed": true,
+                "detail": "unit: kits"
+              },
+              {
+                "name": "satisfies_accessible_constraints",
+                "passed": true,
+                "detail": "2 constraint(s) hold"
+              },
+              {
+                "name": "original_satisfies_constraints",
+                "passed": true,
+                "detail": "source data satisfy the same constraints"
+              },
+              {
+                "name": "answer_changes",
+                "passed": true,
+                "detail": "Center A -> Tie: Center A, Center B"
+              },
+              {
+                "name": "l1_distance_matches",
+                "passed": true,
+                "detail": "recomputed 10"
+              }
+            ],
+            "verifier": "pure-python exact-rational evaluator (does not import Z3)"
+          }
+        },
+        "solver_checks": 18,
+        "elapsed_ms": 59.9
+      }
+    ],
+    "after": [
+      {
+        "task": {
+          "id": "t1",
+          "type": "maximum"
+        },
+        "question": "Which center has the highest value?",
+        "status": "DETERMINED",
+        "solver_status": "unsat",
+        "original_answer": {
+          "kind": "entities",
+          "entities": [
+            "Center A"
+          ],
+          "value": "",
+          "text": "Center A"
+        },
+        "explanation": "No dataset in the declared domain satisfies the accessible content and gives a different answer.",
+        "reasons": [],
+        "violated": [],
+        "witness": null,
+        "solver_checks": 1,
+        "elapsed_ms": 21.16
+      }
+    ],
+    "selection_method": "exact weighted set cover (dynamic programming)",
+    "added_words": 5,
+    "table_recommended": false,
+    "table_reason": "",
+    "candidates_considered": 13,
+    "scope_note": "This repair targets only the selected reasoning tasks. It does not establish that the chart is fully accessible."
+  },
+  "limitations": [
+    "Results hold for the modelled constraints and the declared value domain, not for every possible reading of the text.",
+    "DETERMINED means Z3 found no answer-changing dataset. It relies on correct parsing and on Z3 itself, and is not independently re-proved.",
+    "This is a task-specific information check. It is not a WCAG conformance result and does not replace testing with blind and low-vision people."
+  ]
+}

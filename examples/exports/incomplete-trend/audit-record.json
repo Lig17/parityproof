@@ -1,0 +1,412 @@
+{
+  "record_type": "parityproof.audit",
+  "parityproof_version": "1.0.0",
+  "generated_at": "2026-12-23T11:47:56+00:00",
+  "solver": "Z3 5.5.0",
+  "parser": {
+    "method": "offline",
+    "language_model": null
+  },
+  "audit": {
+    "audit_version": "1.0.0",
+    "solver": "Z3 5.5.0",
+    "parse": {
+      "method": "offline",
+      "model": null,
+      "constraints": [
+        {
+          "id": "c1",
+          "span": {
+            "source": "long_description",
+            "start": 0,
+            "end": 28,
+            "text": "January recorded 120 visits."
+          },
+          "origin": "offline_parser",
+          "type": "exact",
+          "entity": "January",
+          "value": "120"
+        },
+        {
+          "id": "c2",
+          "span": {
+            "source": "long_description",
+            "start": 29,
+            "end": 53,
+            "text": "May recorded 240 visits."
+          },
+          "origin": "offline_parser",
+          "type": "exact",
+          "entity": "May",
+          "value": "240"
+        },
+        {
+          "id": "c3",
+          "span": {
+            "source": "long_description",
+            "start": 54,
+            "end": 85,
+            "text": "May recorded the highest value."
+          },
+          "origin": "offline_parser",
+          "type": "unique_extreme",
+          "kind": "max",
+          "entity": "May"
+        }
+      ],
+      "unresolved": [],
+      "descriptive": [
+        {
+          "source": "alt_text",
+          "start": 0,
+          "end": 37,
+          "text": "Line chart of monthly library visits."
+        }
+      ],
+      "dismissed": [],
+      "warnings": [],
+      "confirmed": false
+    },
+    "dataset": {
+      "title": "Monthly library visits",
+      "chart_type": "line",
+      "unit": "visits",
+      "category_label": "Month",
+      "points": [
+        {
+          "name": "January",
+          "value": "120"
+        },
+        {
+          "name": "February",
+          "value": "150"
+        },
+        {
+          "name": "March",
+          "value": "165"
+        },
+        {
+          "name": "April",
+          "value": "190"
+        },
+        {
+          "name": "May",
+          "value": "240"
+        }
+      ],
+      "provenance": "example",
+      "confirmed": true
+    },
+    "domain": {
+      "minimum": "0",
+      "maximum": "500",
+      "step": "1",
+      "unit": "visits"
+    },
+    "representation": {
+      "alt_text": "Line chart of monthly library visits.",
+      "long_description": "January recorded 120 visits. May recorded 240 visits. May recorded the highest value.",
+      "table": ""
+    },
+    "options": {
+      "tolerance": "0",
+      "timeout_ms": null,
+      "prefer_unique_alternative": false
+    },
+    "results": [
+      {
+        "task": {
+          "id": "t1",
+          "type": "trend"
+        },
+        "question": "What is the overall trend?",
+        "status": "AMBIGUOUS",
+        "solver_status": "sat",
+        "original_answer": {
+          "kind": "label",
+          "entities": [],
+          "value": "increasing",
+          "text": "Strictly increasing"
+        },
+        "explanation": "A different dataset satisfies every accessible statement but gives a different answer.",
+        "reasons": [],
+        "violated": [],
+        "witness": {
+          "values": [
+            {
+              "name": "January",
+              "value": "120"
+            },
+            {
+              "name": "February",
+              "value": "150"
+            },
+            {
+              "name": "March",
+              "value": "150"
+            },
+            {
+              "name": "April",
+              "value": "190"
+            },
+            {
+              "name": "May",
+              "value": "240"
+            }
+          ],
+          "changed": [
+            "March"
+          ],
+          "l1_distance": "15",
+          "minimality": "proven",
+          "minimality_scope": "among all answer-changing alternatives",
+          "l1_lower_bound": "15",
+          "tie_break": "complete",
+          "answer": {
+            "kind": "label",
+            "entities": [],
+            "value": "nondecreasing",
+            "text": "Non-decreasing with at least one plateau"
+          },
+          "verification": {
+            "valid": true,
+            "checks": [
+              {
+                "name": "same_categories",
+                "passed": true,
+                "detail": "categories match in chart order"
+              },
+              {
+                "name": "valid_domain",
+                "passed": true,
+                "detail": "all values in domain"
+              },
+              {
+                "name": "same_unit",
+                "passed": true,
+                "detail": "unit: visits"
+              },
+              {
+                "name": "satisfies_accessible_constraints",
+                "passed": true,
+                "detail": "3 constraint(s) hold"
+              },
+              {
+                "name": "original_satisfies_constraints",
+                "passed": true,
+                "detail": "source data satisfy the same constraints"
+              },
+              {
+                "name": "answer_changes",
+                "passed": true,
+                "detail": "Strictly increasing -> Non-decreasing with at least one plateau"
+              },
+              {
+                "name": "l1_distance_matches",
+                "passed": true,
+                "detail": "recomputed 15"
+              }
+            ],
+            "verifier": "pure-python exact-rational evaluator (does not import Z3)"
+          }
+        },
+        "solver_checks": 27,
+        "elapsed_ms": 55.94
+      }
+    ],
+    "limitations": [
+      "Results hold for the modelled constraints and the declared value domain, not for every possible reading of the text.",
+      "DETERMINED means Z3 found no answer-changing dataset. It relies on correct parsing and on Z3 itself, and is not independently re-proved.",
+      "This is a task-specific information check. It is not a WCAG conformance result and does not replace testing with blind and low-vision people."
+    ]
+  },
+  "repair": {
+    "status": "repaired",
+    "message": "Every selected task is determined after repair.",
+    "additions": [
+      {
+        "text": "Values increase across all 5 periods.",
+        "constraint": {
+          "id": "c1",
+          "span": {
+            "source": "repair",
+            "start": 0,
+            "end": 37,
+            "text": "Values increase across all 5 periods."
+          },
+          "origin": "repair",
+          "type": "trend",
+          "direction": "increasing"
+        },
+        "supporting_data": [
+          {
+            "name": "January",
+            "value": "120"
+          },
+          {
+            "name": "February",
+            "value": "150"
+          },
+          {
+            "name": "March",
+            "value": "165"
+          },
+          {
+            "name": "April",
+            "value": "190"
+          },
+          {
+            "name": "May",
+            "value": "240"
+          }
+        ],
+        "resolves": [
+          "t1"
+        ],
+        "jointly_resolves": [],
+        "words": 6
+      }
+    ],
+    "corrections": [],
+    "proposed": {
+      "alt_text": "Line chart of monthly library visits. Values increase across all 5 periods.",
+      "long_description": "January recorded 120 visits. May recorded 240 visits. May recorded the highest value.",
+      "table": ""
+    },
+    "before": [
+      {
+        "task": {
+          "id": "t1",
+          "type": "trend"
+        },
+        "question": "What is the overall trend?",
+        "status": "AMBIGUOUS",
+        "solver_status": "sat",
+        "original_answer": {
+          "kind": "label",
+          "entities": [],
+          "value": "increasing",
+          "text": "Strictly increasing"
+        },
+        "explanation": "A different dataset satisfies every accessible statement but gives a different answer.",
+        "reasons": [],
+        "violated": [],
+        "witness": {
+          "values": [
+            {
+              "name": "January",
+              "value": "120"
+            },
+            {
+              "name": "February",
+              "value": "150"
+            },
+            {
+              "name": "March",
+              "value": "150"
+            },
+            {
+              "name": "April",
+              "value": "190"
+            },
+            {
+              "name": "May",
+              "value": "240"
+            }
+          ],
+          "changed": [
+            "March"
+          ],
+          "l1_distance": "15",
+          "minimality": "proven",
+          "minimality_scope": "among all answer-changing alternatives",
+          "l1_lower_bound": "15",
+          "tie_break": "complete",
+          "answer": {
+            "kind": "label",
+            "entities": [],
+            "value": "nondecreasing",
+            "text": "Non-decreasing with at least one plateau"
+          },
+          "verification": {
+            "valid": true,
+            "checks": [
+              {
+                "name": "same_categories",
+                "passed": true,
+                "detail": "categories match in chart order"
+              },
+              {
+                "name": "valid_domain",
+                "passed": true,
+                "detail": "all values in domain"
+              },
+              {
+                "name": "same_unit",
+                "passed": true,
+                "detail": "unit: visits"
+              },
+              {
+                "name": "satisfies_accessible_constraints",
+                "passed": true,
+                "detail": "3 constraint(s) hold"
+              },
+              {
+                "name": "original_satisfies_constraints",
+                "passed": true,
+                "detail": "source data satisfy the same constraints"
+              },
+              {
+                "name": "answer_changes",
+                "passed": true,
+                "detail": "Strictly increasing -> Non-decreasing with at least one plateau"
+              },
+              {
+                "name": "l1_distance_matches",
+                "passed": true,
+                "detail": "recomputed 15"
+              }
+            ],
+            "verifier": "pure-python exact-rational evaluator (does not import Z3)"
+          }
+        },
+        "solver_checks": 27,
+        "elapsed_ms": 56.63
+      }
+    ],
+    "after": [
+      {
+        "task": {
+          "id": "t1",
+          "type": "trend"
+        },
+        "question": "What is the overall trend?",
+        "status": "DETERMINED",
+        "solver_status": "unsat",
+        "original_answer": {
+          "kind": "label",
+          "entities": [],
+          "value": "increasing",
+          "text": "Strictly increasing"
+        },
+        "explanation": "No dataset in the declared domain satisfies the accessible content and gives a different answer.",
+        "reasons": [],
+        "violated": [],
+        "witness": null,
+        "solver_checks": 1,
+        "elapsed_ms": 19.46
+      }
+    ],
+    "selection_method": "exact weighted set cover (dynamic programming)",
+    "added_words": 6,
+    "table_recommended": false,
+    "table_reason": "",
+    "candidates_considered": 30,
+    "scope_note": "This repair targets only the selected reasoning tasks. It does not establish that the chart is fully accessible."
+  },
+  "limitations": [
+    "Results hold for the modelled constraints and the declared value domain, not for every possible reading of the text.",
+    "DETERMINED means Z3 found no answer-changing dataset. It relies on correct parsing and on Z3 itself, and is not independently re-proved.",
+    "This is a task-specific information check. It is not a WCAG conformance result and does not replace testing with blind and low-vision people."
+  ]
+}

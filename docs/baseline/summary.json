@@ -1,0 +1,672 @@
+{
+  "benchmark": "ParityBench",
+  "split": "eval",
+  "evaluated_cases": 400,
+  "total_cases": 500,
+  "labels": {
+    "ambiguous": 133,
+    "answerable": 134,
+    "contradictory": 133
+  },
+  "dataset_sha256": "15f8efe2a7389c0b9c9f7a9666fb3b407ec998d6daf7e1c792eca8e99d15fe66",
+  "generated_at": "2026-12-23T02:18:46+00:00",
+  "environment": {
+    "parityproof": "0.1.0",
+    "z3": "5.5.0",
+    "python": "3.12.3",
+    "platform": "Linux"
+  },
+  "language_model": null,
+  "systems": [
+    {
+      "key": "presence",
+      "name": "Alt-text presence check",
+      "note": "Any accessible text counts as answerable.",
+      "evaluated": true,
+      "metrics": {
+        "macro_f1": 0.1673,
+        "per_class": {
+          "answerable": {
+            "precision": 0.335,
+            "recall": 1.0,
+            "support": 134,
+            "f1": 0.5019
+          },
+          "ambiguous": {
+            "precision": null,
+            "recall": 0.0,
+            "support": 133,
+            "f1": 0.0
+          },
+          "contradictory": {
+            "precision": null,
+            "recall": 0.0,
+            "support": 133,
+            "f1": 0.0
+          }
+        },
+        "confusion": {
+          "answerable": {
+            "answerable": 134,
+            "ambiguous": 0,
+            "contradictory": 0,
+            "abstain": 0
+          },
+          "ambiguous": {
+            "answerable": 133,
+            "ambiguous": 0,
+            "contradictory": 0,
+            "abstain": 0
+          },
+          "contradictory": {
+            "answerable": 133,
+            "ambiguous": 0,
+            "contradictory": 0,
+            "abstain": 0
+          }
+        },
+        "false_assurance_rate": 1.0,
+        "false_assurance_count": 266,
+        "false_assurance_ci95": [
+          0.9858,
+          1.0
+        ],
+        "not_answerable_count": 266,
+        "abstention_rate": 0.0,
+        "accuracy_when_decided": 0.335
+      },
+      "by_tag": {
+        "decimal_values": {
+          "n": 37,
+          "accuracy": 0.2432,
+          "abstained": 0
+        },
+        "equal_values": {
+          "n": 254,
+          "accuracy": 0.3307,
+          "abstained": 0
+        },
+        "full_table": {
+          "n": 55,
+          "accuracy": 0.6727,
+          "abstained": 0
+        },
+        "held_out_paraphrase": {
+          "n": 184,
+          "accuracy": 0.3315,
+          "abstained": 0
+        },
+        "mixed_true_and_false": {
+          "n": 108,
+          "accuracy": 0.0,
+          "abstained": 0
+        },
+        "multi_fact_inference": {
+          "n": 48,
+          "accuracy": 1.0,
+          "abstained": 0
+        },
+        "negative_values": {
+          "n": 15,
+          "accuracy": 0.3333,
+          "abstained": 0
+        },
+        "partial_table": {
+          "n": 27,
+          "accuracy": 0.4444,
+          "abstained": 0
+        },
+        "rounded_statement": {
+          "n": 59,
+          "accuracy": 0.2881,
+          "abstained": 0
+        },
+        "stated_tie": {
+          "n": 33,
+          "accuracy": 0.697,
+          "abstained": 0
+        },
+        "table_resolves_text": {
+          "n": 33,
+          "accuracy": 1.0,
+          "abstained": 0
+        }
+      }
+    },
+    {
+      "key": "keywords",
+      "name": "Keyword coverage",
+      "note": "Looks for words related to the question.",
+      "evaluated": true,
+      "metrics": {
+        "macro_f1": 0.376,
+        "per_class": {
+          "answerable": {
+            "precision": 0.4895,
+            "recall": 0.694,
+            "support": 134,
+            "f1": 0.5741
+          },
+          "ambiguous": {
+            "precision": 0.4524,
+            "recall": 0.7143,
+            "support": 133,
+            "f1": 0.5539
+          },
+          "contradictory": {
+            "precision": null,
+            "recall": 0.0,
+            "support": 133,
+            "f1": 0.0
+          }
+        },
+        "confusion": {
+          "answerable": {
+            "answerable": 93,
+            "ambiguous": 41,
+            "contradictory": 0,
+            "abstain": 0
+          },
+          "ambiguous": {
+            "answerable": 38,
+            "ambiguous": 95,
+            "contradictory": 0,
+            "abstain": 0
+          },
+          "contradictory": {
+            "answerable": 59,
+            "ambiguous": 74,
+            "contradictory": 0,
+            "abstain": 0
+          }
+        },
+        "false_assurance_rate": 0.3647,
+        "false_assurance_count": 97,
+        "false_assurance_ci95": [
+          0.3091,
+          0.4241
+        ],
+        "not_answerable_count": 266,
+        "abstention_rate": 0.0,
+        "accuracy_when_decided": 0.47
+      },
+      "by_tag": {
+        "decimal_values": {
+          "n": 37,
+          "accuracy": 0.4054,
+          "abstained": 0
+        },
+        "equal_values": {
+          "n": 254,
+          "accuracy": 0.4843,
+          "abstained": 0
+        },
+        "full_table": {
+          "n": 55,
+          "accuracy": 0.4909,
+          "abstained": 0
+        },
+        "held_out_paraphrase": {
+          "n": 184,
+          "accuracy": 0.4348,
+          "abstained": 0
+        },
+        "mixed_true_and_false": {
+          "n": 108,
+          "accuracy": 0.0,
+          "abstained": 0
+        },
+        "multi_fact_inference": {
+          "n": 48,
+          "accuracy": 0.5833,
+          "abstained": 0
+        },
+        "negative_values": {
+          "n": 15,
+          "accuracy": 0.3333,
+          "abstained": 0
+        },
+        "partial_table": {
+          "n": 27,
+          "accuracy": 0.4074,
+          "abstained": 0
+        },
+        "rounded_statement": {
+          "n": 59,
+          "accuracy": 0.4237,
+          "abstained": 0
+        },
+        "stated_tie": {
+          "n": 33,
+          "accuracy": 0.6364,
+          "abstained": 0
+        },
+        "table_resolves_text": {
+          "n": 33,
+          "accuracy": 0.7273,
+          "abstained": 0
+        }
+      }
+    },
+    {
+      "key": "llm_review",
+      "name": "LLM-only accessibility review",
+      "note": "Sees source data and text; no solver.",
+      "evaluated": false,
+      "reason": "No language-model credentials were configured for this run."
+    },
+    {
+      "key": "llm_qa",
+      "name": "LLM-only question answering",
+      "note": "Sees text only; may abstain.",
+      "evaluated": false,
+      "reason": "No language-model credentials were configured for this run."
+    },
+    {
+      "key": "parser_only",
+      "name": "Parser-only ablation",
+      "note": "Same parser and truth check; no solver.",
+      "evaluated": true,
+      "metrics": {
+        "macro_f1": 0.6348,
+        "per_class": {
+          "answerable": {
+            "precision": 1.0,
+            "recall": 0.2836,
+            "support": 134,
+            "f1": 0.4419
+          },
+          "ambiguous": {
+            "precision": 0.6667,
+            "recall": 0.5865,
+            "support": 133,
+            "f1": 0.624
+          },
+          "contradictory": {
+            "precision": 1.0,
+            "recall": 0.7218,
+            "support": 133,
+            "f1": 0.8384
+          }
+        },
+        "confusion": {
+          "answerable": {
+            "answerable": 38,
+            "ambiguous": 39,
+            "contradictory": 0,
+            "abstain": 57
+          },
+          "ambiguous": {
+            "answerable": 0,
+            "ambiguous": 78,
+            "contradictory": 0,
+            "abstain": 55
+          },
+          "contradictory": {
+            "answerable": 0,
+            "ambiguous": 0,
+            "contradictory": 96,
+            "abstain": 37
+          }
+        },
+        "false_assurance_rate": 0.0,
+        "false_assurance_count": 0,
+        "false_assurance_ci95": [
+          -0.0,
+          0.0142
+        ],
+        "not_answerable_count": 266,
+        "abstention_rate": 0.3725,
+        "accuracy_when_decided": 0.8446
+      },
+      "by_tag": {
+        "decimal_values": {
+          "n": 37,
+          "accuracy": 0.5676,
+          "abstained": 12
+        },
+        "equal_values": {
+          "n": 254,
+          "accuracy": 0.5551,
+          "abstained": 92
+        },
+        "full_table": {
+          "n": 55,
+          "accuracy": 0.6545,
+          "abstained": 19
+        },
+        "held_out_paraphrase": {
+          "n": 184,
+          "accuracy": 0.1685,
+          "abstained": 149
+        },
+        "mixed_true_and_false": {
+          "n": 108,
+          "accuracy": 0.713,
+          "abstained": 31
+        },
+        "multi_fact_inference": {
+          "n": 48,
+          "accuracy": 0.0208,
+          "abstained": 17
+        },
+        "negative_values": {
+          "n": 15,
+          "accuracy": 0.4667,
+          "abstained": 6
+        },
+        "partial_table": {
+          "n": 27,
+          "accuracy": 0.5556,
+          "abstained": 10
+        },
+        "rounded_statement": {
+          "n": 59,
+          "accuracy": 0.4237,
+          "abstained": 29
+        },
+        "stated_tie": {
+          "n": 33,
+          "accuracy": 0.2727,
+          "abstained": 18
+        },
+        "table_resolves_text": {
+          "n": 33,
+          "accuracy": 0.5152,
+          "abstained": 15
+        }
+      }
+    },
+    {
+      "key": "full",
+      "name": "Full ParityProof (offline parser)",
+      "note": "Parser, solver and independent verifier.",
+      "evaluated": true,
+      "metrics": {
+        "macro_f1": 0.7692,
+        "per_class": {
+          "answerable": {
+            "precision": 1.0,
+            "recall": 0.5746,
+            "support": 134,
+            "f1": 0.7299
+          },
+          "ambiguous": {
+            "precision": 1.0,
+            "recall": 0.5865,
+            "support": 133,
+            "f1": 0.7393
+          },
+          "contradictory": {
+            "precision": 1.0,
+            "recall": 0.7218,
+            "support": 133,
+            "f1": 0.8384
+          }
+        },
+        "confusion": {
+          "answerable": {
+            "answerable": 77,
+            "ambiguous": 0,
+            "contradictory": 0,
+            "abstain": 57
+          },
+          "ambiguous": {
+            "answerable": 0,
+            "ambiguous": 78,
+            "contradictory": 0,
+            "abstain": 55
+          },
+          "contradictory": {
+            "answerable": 0,
+            "ambiguous": 0,
+            "contradictory": 96,
+            "abstain": 37
+          }
+        },
+        "false_assurance_rate": 0.0,
+        "false_assurance_count": 0,
+        "false_assurance_ci95": [
+          -0.0,
+          0.0142
+        ],
+        "not_answerable_count": 266,
+        "abstention_rate": 0.3725,
+        "accuracy_when_decided": 1.0
+      },
+      "by_tag": {
+        "decimal_values": {
+          "n": 37,
+          "accuracy": 0.6757,
+          "abstained": 12
+        },
+        "equal_values": {
+          "n": 254,
+          "accuracy": 0.6378,
+          "abstained": 92
+        },
+        "full_table": {
+          "n": 55,
+          "accuracy": 0.6545,
+          "abstained": 19
+        },
+        "held_out_paraphrase": {
+          "n": 184,
+          "accuracy": 0.1902,
+          "abstained": 149
+        },
+        "mixed_true_and_false": {
+          "n": 108,
+          "accuracy": 0.713,
+          "abstained": 31
+        },
+        "multi_fact_inference": {
+          "n": 48,
+          "accuracy": 0.6458,
+          "abstained": 17
+        },
+        "negative_values": {
+          "n": 15,
+          "accuracy": 0.6,
+          "abstained": 6
+        },
+        "partial_table": {
+          "n": 27,
+          "accuracy": 0.6296,
+          "abstained": 10
+        },
+        "rounded_statement": {
+          "n": 59,
+          "accuracy": 0.5085,
+          "abstained": 29
+        },
+        "stated_tie": {
+          "n": 33,
+          "accuracy": 0.4545,
+          "abstained": 18
+        },
+        "table_resolves_text": {
+          "n": 33,
+          "accuracy": 0.5455,
+          "abstained": 15
+        }
+      }
+    },
+    {
+      "key": "gold_constraints",
+      "name": "Solver with gold constraints",
+      "note": "Upper bound: perfect parsing assumed.",
+      "evaluated": true,
+      "metrics": {
+        "macro_f1": 1.0,
+        "per_class": {
+          "answerable": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 134,
+            "f1": 1.0
+          },
+          "ambiguous": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 133,
+            "f1": 1.0
+          },
+          "contradictory": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 133,
+            "f1": 1.0
+          }
+        },
+        "confusion": {
+          "answerable": {
+            "answerable": 134,
+            "ambiguous": 0,
+            "contradictory": 0,
+            "abstain": 0
+          },
+          "ambiguous": {
+            "answerable": 0,
+            "ambiguous": 133,
+            "contradictory": 0,
+            "abstain": 0
+          },
+          "contradictory": {
+            "answerable": 0,
+            "ambiguous": 0,
+            "contradictory": 133,
+            "abstain": 0
+          }
+        },
+        "false_assurance_rate": 0.0,
+        "false_assurance_count": 0,
+        "false_assurance_ci95": [
+          -0.0,
+          0.0142
+        ],
+        "not_answerable_count": 266,
+        "abstention_rate": 0.0,
+        "accuracy_when_decided": 1.0
+      },
+      "by_tag": {
+        "decimal_values": {
+          "n": 37,
+          "accuracy": 1.0,
+          "abstained": 0
+        },
+        "equal_values": {
+          "n": 254,
+          "accuracy": 1.0,
+          "abstained": 0
+        },
+        "full_table": {
+          "n": 55,
+          "accuracy": 1.0,
+          "abstained": 0
+        },
+        "held_out_paraphrase": {
+          "n": 184,
+          "accuracy": 1.0,
+          "abstained": 0
+        },
+        "mixed_true_and_false": {
+          "n": 108,
+          "accuracy": 1.0,
+          "abstained": 0
+        },
+        "multi_fact_inference": {
+          "n": 48,
+          "accuracy": 1.0,
+          "abstained": 0
+        },
+        "negative_values": {
+          "n": 15,
+          "accuracy": 1.0,
+          "abstained": 0
+        },
+        "partial_table": {
+          "n": 27,
+          "accuracy": 1.0,
+          "abstained": 0
+        },
+        "rounded_statement": {
+          "n": 59,
+          "accuracy": 1.0,
+          "abstained": 0
+        },
+        "stated_tie": {
+          "n": 33,
+          "accuracy": 1.0,
+          "abstained": 0
+        },
+        "table_resolves_text": {
+          "n": 33,
+          "accuracy": 1.0,
+          "abstained": 0
+        }
+      }
+    }
+  ],
+  "parser": {
+    "gold": 1211,
+    "predicted": 985,
+    "matched": 985,
+    "precision": 1.0,
+    "recall": 0.8134,
+    "exact_case_match": 0.555
+  },
+  "witnesses": {
+    "full": {
+      "reported": 78,
+      "valid": 78,
+      "validity": 1.0,
+      "minimality_proven": 78,
+      "l1_equals_exhaustive_minimum": 78
+    },
+    "gold_constraints": {
+      "reported": 133,
+      "valid": 133,
+      "validity": 1.0,
+      "minimality_proven": 133,
+      "l1_equals_exhaustive_minimum": 133
+    }
+  },
+  "repair": {
+    "ambiguous": {
+      "cases": 133,
+      "attempted": 78,
+      "blocked": 55,
+      "not_needed": 0,
+      "successful": 78,
+      "success_rate_of_attempted": 1.0,
+      "success_rate_of_all": 0.5865,
+      "median_added_words": 5.0,
+      "max_added_words": 12
+    },
+    "contradictory": {
+      "cases": 133,
+      "attempted": 67,
+      "blocked": 66,
+      "not_needed": 0,
+      "successful": 67,
+      "success_rate_of_attempted": 1.0,
+      "success_rate_of_all": 0.5038,
+      "median_added_words": 5,
+      "max_added_words": 9
+    }
+  },
+  "latency_ms": {
+    "median": 0.93,
+    "p95": 19.07,
+    "median_when_solver_ran": 11.88,
+    "p95_when_solver_ran": 20.83,
+    "scope": "full audit of one task, single process, excludes HTTP"
+  },
+  "notes": [
+    "Synthetic data written by the same author as the parser, so scores do not estimate performance on real descriptions.",
+    "25% of evaluation sentences use paraphrases absent from the development split.",
+    "Ground truth comes from exhaustive enumeration that shares no code with the production solver.",
+    "Abstentions count against recall and macro-F1."
+  ]
+}

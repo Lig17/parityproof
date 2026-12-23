@@ -1,0 +1,29 @@
+[
+ {
+  "step": "Window title (Orca+T)",
+  "keys": "Insert+t",
+  "expected": null,
+  "heard_expected": true,
+  "spoken": [
+   "Control - ParityProof frame.",
+   "17:10:18"
+  ]
+ },
+ {
+  "step": "First Tab",
+  "keys": "Tab",
+  "expected": "Skip to main content",
+  "heard_expected": false,
+  "spoken": []
+ },
+ {
+  "step": "Second Tab",
+  "keys": "Tab",
+  "expected": null,
+  "heard_expected": true,
+  "spoken": [
+   "navigation",
+   "Audit link."
+  ]
+ }
+]

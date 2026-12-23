@@ -1,0 +1,215 @@
+{
+  "record_type": "parityproof.audit",
+  "parityproof_version": "1.0.0",
+  "generated_at": "2026-12-23T11:47:55+00:00",
+  "solver": "Z3 5.5.0",
+  "parser": {
+    "method": "offline",
+    "language_model": null
+  },
+  "audit": {
+    "audit_version": "1.0.0",
+    "solver": "Z3 5.5.0",
+    "parse": {
+      "method": "offline",
+      "model": null,
+      "constraints": [
+        {
+          "id": "c1",
+          "span": {
+            "source": "alt_text",
+            "start": 0,
+            "end": 53,
+            "text": "Three community centers received a total of 100 kits."
+          },
+          "origin": "offline_parser",
+          "type": "total",
+          "value": "100"
+        },
+        {
+          "id": "c2",
+          "span": {
+            "source": "alt_text",
+            "start": 54,
+            "end": 83,
+            "text": "Center C received the fewest."
+          },
+          "origin": "offline_parser",
+          "type": "unique_extreme",
+          "kind": "min",
+          "entity": "Center C"
+        },
+        {
+          "id": "c3",
+          "span": {
+            "source": "table",
+            "start": 20,
+            "end": 31,
+            "text": "Center A,45"
+          },
+          "origin": "table_reader",
+          "type": "exact",
+          "entity": "Center A",
+          "value": "45"
+        },
+        {
+          "id": "c4",
+          "span": {
+            "source": "table",
+            "start": 32,
+            "end": 43,
+            "text": "Center B,35"
+          },
+          "origin": "table_reader",
+          "type": "exact",
+          "entity": "Center B",
+          "value": "35"
+        },
+        {
+          "id": "c5",
+          "span": {
+            "source": "table",
+            "start": 44,
+            "end": 55,
+            "text": "Center C,20"
+          },
+          "origin": "table_reader",
+          "type": "exact",
+          "entity": "Center C",
+          "value": "20"
+        }
+      ],
+      "unresolved": [],
+      "descriptive": [
+        {
+          "source": "table",
+          "start": 0,
+          "end": 19,
+          "text": "Center,Value (kits)"
+        }
+      ],
+      "dismissed": [],
+      "warnings": [],
+      "confirmed": false
+    },
+    "dataset": {
+      "title": "Relief kits received by center",
+      "chart_type": "bar",
+      "unit": "kits",
+      "category_label": "Center",
+      "points": [
+        {
+          "name": "Center A",
+          "value": "45"
+        },
+        {
+          "name": "Center B",
+          "value": "35"
+        },
+        {
+          "name": "Center C",
+          "value": "20"
+        }
+      ],
+      "provenance": "example",
+      "confirmed": true
+    },
+    "domain": {
+      "minimum": "0",
+      "maximum": "100",
+      "step": "1",
+      "unit": "kits"
+    },
+    "representation": {
+      "alt_text": "Three community centers received a total of 100 kits. Center C received the fewest.",
+      "long_description": "",
+      "table": "Center,Value (kits)\nCenter A,45\nCenter B,35\nCenter C,20"
+    },
+    "options": {
+      "tolerance": "0",
+      "timeout_ms": null,
+      "prefer_unique_alternative": false
+    },
+    "results": [
+      {
+        "task": {
+          "id": "t1",
+          "type": "maximum"
+        },
+        "question": "Which center has the highest value?",
+        "status": "DETERMINED",
+        "solver_status": "unsat",
+        "original_answer": {
+          "kind": "entities",
+          "entities": [
+            "Center A"
+          ],
+          "value": "",
+          "text": "Center A"
+        },
+        "explanation": "No dataset in the declared domain satisfies the accessible content and gives a different answer.",
+        "reasons": [],
+        "violated": [],
+        "witness": null,
+        "solver_checks": 1,
+        "elapsed_ms": 17.25
+      },
+      {
+        "task": {
+          "id": "t2",
+          "type": "lookup",
+          "entity": "Center B"
+        },
+        "question": "What is the value for Center B?",
+        "status": "DETERMINED",
+        "solver_status": "unsat",
+        "original_answer": {
+          "kind": "number",
+          "entities": [],
+          "value": "35",
+          "text": "35 kits"
+        },
+        "explanation": "No dataset in the declared domain satisfies the accessible content and gives a different answer.",
+        "reasons": [],
+        "violated": [],
+        "witness": null,
+        "solver_checks": 1,
+        "elapsed_ms": 19.14
+      },
+      {
+        "task": {
+          "id": "t3",
+          "left": "Center A",
+          "right": "Center B",
+          "type": "difference"
+        },
+        "question": "What is Center A minus Center B?",
+        "status": "DETERMINED",
+        "solver_status": "unsat",
+        "original_answer": {
+          "kind": "number",
+          "entities": [],
+          "value": "10",
+          "text": "10 kits"
+        },
+        "explanation": "No dataset in the declared domain satisfies the accessible content and gives a different answer.",
+        "reasons": [],
+        "violated": [],
+        "witness": null,
+        "solver_checks": 1,
+        "elapsed_ms": 20.72
+      }
+    ],
+    "limitations": [
+      "Results hold for the modelled constraints and the declared value domain, not for every possible reading of the text.",
+      "DETERMINED means Z3 found no answer-changing dataset. It relies on correct parsing and on Z3 itself, and is not independently re-proved.",
+      "This is a task-specific information check. It is not a WCAG conformance result and does not replace testing with blind and low-vision people."
+    ]
+  },
+  "repair": null,
+  "limitations": [
+    "Results hold for the modelled constraints and the declared value domain, not for every possible reading of the text.",
+    "DETERMINED means Z3 found no answer-changing dataset. It relies on correct parsing and on Z3 itself, and is not independently re-proved.",
+    "This is a task-specific information check. It is not a WCAG conformance result and does not replace testing with blind and low-vision people."
+  ]
+}

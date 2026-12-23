@@ -1,0 +1,15 @@
+{
+ "frozen": "2026-12-23, after the last development pilot and before any model call on a held-out caption",
+ "model": "qwen3.5:4b-q4_K_M, text weights only",
+ "weights_sha256": "a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50",
+ "sha256": {
+  "backend/app/parsing/llm.py": "8494794e02cffbf984ed4e4f43794d25e2800915cb080c1e5dd3d4df5cd01c24",
+  "backend/app/parsing/llm_readings.py": "5b3f1004e9b11b296d7aa0a891ab0a218f96868fbcf49c6963fbb57cc8355a89",
+  "backend/app/parsing/llm_support.py": "14e7976bc5d3a99b2496be197baccab61d15947cf625f1272b3b26a3687d6f9c",
+  "backend/app/parsing/providers.py": "cf633d58209e2b982e7660ec589c6fa16fce71e3baa55836812642093e611303",
+  "backend/app/parsing/quantities.py": "f6222d0524ccbfa59aa892bb0c41a7b537cb86476754144810c0485ce5d899a4",
+  "backend/app/parsing/wording.py": "48aba5c4500656eaed5e83c6c9db5c03c69454ea54f495ce7a712587f800041f",
+  "backend/app/schema/models.py": "5f4aa71e452f32dbf89bcb4b32237cc76f31c5e4664619c5365c11cb472b8c96",
+  "benchmark/real/model_systems.py": "8f686b5eb4e6f11836f754e6bb902c5b99282c80ab6096519cdab1ebdffe0a52"
+ }
+}

@@ -1,0 +1,194 @@
+{
+  "record_type": "parityproof.audit",
+  "parityproof_version": "1.0.0",
+  "generated_at": "2026-12-23T11:47:55+00:00",
+  "solver": "Z3 5.5.0",
+  "parser": {
+    "method": "offline",
+    "language_model": null
+  },
+  "audit": {
+    "audit_version": "1.0.0",
+    "solver": "Z3 5.5.0",
+    "parse": {
+      "method": "offline",
+      "model": null,
+      "constraints": [],
+      "unresolved": [
+        {
+          "span": {
+            "source": "alt_text",
+            "start": 0,
+            "end": 41,
+            "text": "Center A received about half of the kits."
+          },
+          "reason": "ambiguous_quantity",
+          "detail": "Hedged quantities have no definite bounds. State a range or rounding."
+        },
+        {
+          "span": {
+            "source": "alt_text",
+            "start": 42,
+            "end": 72,
+            "text": "They did better than expected."
+          },
+          "reason": "unresolved_reference",
+          "detail": "A pronoun could not be tied to a category."
+        }
+      ],
+      "descriptive": [],
+      "dismissed": [],
+      "warnings": [],
+      "confirmed": false
+    },
+    "dataset": {
+      "title": "Relief kits received by center",
+      "chart_type": "bar",
+      "unit": "kits",
+      "category_label": "Center",
+      "points": [
+        {
+          "name": "Center A",
+          "value": "45"
+        },
+        {
+          "name": "Center B",
+          "value": "35"
+        },
+        {
+          "name": "Center C",
+          "value": "20"
+        }
+      ],
+      "provenance": "example",
+      "confirmed": true
+    },
+    "domain": {
+      "minimum": "0",
+      "maximum": "100",
+      "step": "1",
+      "unit": "kits"
+    },
+    "representation": {
+      "alt_text": "Center A received about half of the kits. They did better than expected.",
+      "long_description": "",
+      "table": ""
+    },
+    "options": {
+      "tolerance": "0",
+      "timeout_ms": null,
+      "prefer_unique_alternative": false
+    },
+    "results": [
+      {
+        "task": {
+          "id": "t1",
+          "type": "maximum"
+        },
+        "question": "Which center has the highest value?",
+        "status": "UNVERIFIED",
+        "solver_status": "not_run",
+        "original_answer": {
+          "kind": "entities",
+          "entities": [
+            "Center A"
+          ],
+          "value": "",
+          "text": "Center A"
+        },
+        "explanation": "No conclusion: part of the accessible content has not been reliably interpreted.",
+        "reasons": [
+          "Unresolved text (ambiguous_quantity): “Center A received about half of the kits.”",
+          "Unresolved text (unresolved_reference): “They did better than expected.”"
+        ],
+        "violated": [],
+        "witness": null,
+        "solver_checks": 0,
+        "elapsed_ms": 0.07
+      }
+    ],
+    "limitations": [
+      "Results hold for the modelled constraints and the declared value domain, not for every possible reading of the text.",
+      "DETERMINED means Z3 found no answer-changing dataset. It relies on correct parsing and on Z3 itself, and is not independently re-proved.",
+      "This is a task-specific information check. It is not a WCAG conformance result and does not replace testing with blind and low-vision people."
+    ]
+  },
+  "repair": {
+    "status": "blocked",
+    "message": "Resolve or dismiss the uninterpreted text before requesting a repair.",
+    "additions": [],
+    "corrections": [],
+    "proposed": {
+      "alt_text": "Center A received about half of the kits. They did better than expected.",
+      "long_description": "",
+      "table": ""
+    },
+    "before": [
+      {
+        "task": {
+          "id": "t1",
+          "type": "maximum"
+        },
+        "question": "Which center has the highest value?",
+        "status": "UNVERIFIED",
+        "solver_status": "not_run",
+        "original_answer": {
+          "kind": "entities",
+          "entities": [
+            "Center A"
+          ],
+          "value": "",
+          "text": "Center A"
+        },
+        "explanation": "No conclusion: part of the accessible content has not been reliably interpreted.",
+        "reasons": [
+          "Unresolved text (ambiguous_quantity): “Center A received about half of the kits.”",
+          "Unresolved text (unresolved_reference): “They did better than expected.”"
+        ],
+        "violated": [],
+        "witness": null,
+        "solver_checks": 0,
+        "elapsed_ms": 0.05
+      }
+    ],
+    "after": [
+      {
+        "task": {
+          "id": "t1",
+          "type": "maximum"
+        },
+        "question": "Which center has the highest value?",
+        "status": "UNVERIFIED",
+        "solver_status": "not_run",
+        "original_answer": {
+          "kind": "entities",
+          "entities": [
+            "Center A"
+          ],
+          "value": "",
+          "text": "Center A"
+        },
+        "explanation": "No conclusion: part of the accessible content has not been reliably interpreted.",
+        "reasons": [
+          "Unresolved text (ambiguous_quantity): “Center A received about half of the kits.”",
+          "Unresolved text (unresolved_reference): “They did better than expected.”"
+        ],
+        "violated": [],
+        "witness": null,
+        "solver_checks": 0,
+        "elapsed_ms": 0.05
+      }
+    ],
+    "selection_method": "none",
+    "added_words": 0,
+    "table_recommended": false,
+    "table_reason": "",
+    "candidates_considered": 0,
+    "scope_note": "This repair targets only the selected reasoning tasks. It does not establish that the chart is fully accessible."
+  },
+  "limitations": [
+    "Results hold for the modelled constraints and the declared value domain, not for every possible reading of the text.",
+    "DETERMINED means Z3 found no answer-changing dataset. It relies on correct parsing and on Z3 itself, and is not independently re-proved.",
+    "This is a task-specific information check. It is not a WCAG conformance result and does not replace testing with blind and low-vision people."
+  ]
+}

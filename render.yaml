@@ -1,0 +1,14 @@
+# Render blueprint. Prepared but never deployed. The free plan costs nothing but is slow and sleeps; see docs/DEPLOYMENT.md.
+services:
+  - type: web
+    name: parityproof
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: PARITYPROOF_LLM_PROVIDER   # keep the model off on an open site
+        value: none
+      - key: PARITYPROOF_MAX_CONCURRENT_SOLVES
+        value: "2"

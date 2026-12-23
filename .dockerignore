@@ -1,0 +1,10 @@
+.git
+.venv
+**/node_modules
+**/__pycache__
+frontend/dist
+frontend/test-results
+benchmark/datasets
+docs
+.env
+FINAL_SUBMISSION

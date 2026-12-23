@@ -1,0 +1,263 @@
+{
+  "record_type": "parityproof.audit",
+  "parityproof_version": "1.0.0",
+  "generated_at": "2026-12-23T11:47:55+00:00",
+  "solver": "Z3 5.5.0",
+  "parser": {
+    "method": "offline",
+    "language_model": null
+  },
+  "audit": {
+    "audit_version": "1.0.0",
+    "solver": "Z3 5.5.0",
+    "parse": {
+      "method": "offline",
+      "model": null,
+      "constraints": [
+        {
+          "id": "c1",
+          "span": {
+            "source": "alt_text",
+            "start": 0,
+            "end": 32,
+            "text": "Center B received the most kits."
+          },
+          "origin": "offline_parser",
+          "type": "unique_extreme",
+          "kind": "max",
+          "entity": "Center B"
+        },
+        {
+          "id": "c2",
+          "span": {
+            "source": "alt_text",
+            "start": 33,
+            "end": 59,
+            "text": "Center C received 20 kits."
+          },
+          "origin": "offline_parser",
+          "type": "exact",
+          "entity": "Center C",
+          "value": "20"
+        }
+      ],
+      "unresolved": [],
+      "descriptive": [],
+      "dismissed": [],
+      "warnings": [],
+      "confirmed": false
+    },
+    "dataset": {
+      "title": "Relief kits received by center",
+      "chart_type": "bar",
+      "unit": "kits",
+      "category_label": "Center",
+      "points": [
+        {
+          "name": "Center A",
+          "value": "45"
+        },
+        {
+          "name": "Center B",
+          "value": "35"
+        },
+        {
+          "name": "Center C",
+          "value": "20"
+        }
+      ],
+      "provenance": "example",
+      "confirmed": true
+    },
+    "domain": {
+      "minimum": "0",
+      "maximum": "100",
+      "step": "1",
+      "unit": "kits"
+    },
+    "representation": {
+      "alt_text": "Center B received the most kits. Center C received 20 kits.",
+      "long_description": "",
+      "table": ""
+    },
+    "options": {
+      "tolerance": "0",
+      "timeout_ms": null,
+      "prefer_unique_alternative": false
+    },
+    "results": [
+      {
+        "task": {
+          "id": "t1",
+          "type": "maximum"
+        },
+        "question": "Which center has the highest value?",
+        "status": "CONTRADICTED",
+        "solver_status": "not_run",
+        "original_answer": {
+          "kind": "entities",
+          "entities": [
+            "Center A"
+          ],
+          "value": "",
+          "text": "Center A"
+        },
+        "explanation": "1 statement(s) in the accessible content are false for the source data.",
+        "reasons": [],
+        "violated": [
+          {
+            "id": "c1",
+            "span": {
+              "source": "alt_text",
+              "start": 0,
+              "end": 32,
+              "text": "Center B received the most kits."
+            },
+            "origin": "offline_parser",
+            "type": "unique_extreme",
+            "kind": "max",
+            "entity": "Center B"
+          }
+        ],
+        "witness": null,
+        "solver_checks": 0,
+        "elapsed_ms": 0.22
+      }
+    ],
+    "limitations": [
+      "Results hold for the modelled constraints and the declared value domain, not for every possible reading of the text.",
+      "DETERMINED means Z3 found no answer-changing dataset. It relies on correct parsing and on Z3 itself, and is not independently re-proved.",
+      "This is a task-specific information check. It is not a WCAG conformance result and does not replace testing with blind and low-vision people."
+    ]
+  },
+  "repair": {
+    "status": "repaired",
+    "message": "Every selected task is determined after repair.",
+    "additions": [
+      {
+        "text": "Center A has the highest value.",
+        "constraint": {
+          "id": "c1",
+          "span": {
+            "source": "repair",
+            "start": 0,
+            "end": 31,
+            "text": "Center A has the highest value."
+          },
+          "origin": "repair",
+          "type": "unique_extreme",
+          "kind": "max",
+          "entity": "Center A"
+        },
+        "supporting_data": [
+          {
+            "name": "Center A",
+            "value": "45"
+          },
+          {
+            "name": "Center B",
+            "value": "35"
+          },
+          {
+            "name": "Center C",
+            "value": "20"
+          }
+        ],
+        "resolves": [
+          "t1"
+        ],
+        "jointly_resolves": [],
+        "words": 6
+      }
+    ],
+    "corrections": [
+      {
+        "source": "alt_text",
+        "original": "Center B received the most kits.",
+        "action": "remove",
+        "replacement": "",
+        "reason": "This sentence is false for the source data."
+      }
+    ],
+    "proposed": {
+      "alt_text": "Center C received 20 kits. Center A has the highest value.",
+      "long_description": "",
+      "table": ""
+    },
+    "before": [
+      {
+        "task": {
+          "id": "t1",
+          "type": "maximum"
+        },
+        "question": "Which center has the highest value?",
+        "status": "CONTRADICTED",
+        "solver_status": "not_run",
+        "original_answer": {
+          "kind": "entities",
+          "entities": [
+            "Center A"
+          ],
+          "value": "",
+          "text": "Center A"
+        },
+        "explanation": "1 statement(s) in the accessible content are false for the source data.",
+        "reasons": [],
+        "violated": [
+          {
+            "id": "c1",
+            "span": {
+              "source": "alt_text",
+              "start": 0,
+              "end": 32,
+              "text": "Center B received the most kits."
+            },
+            "origin": "offline_parser",
+            "type": "unique_extreme",
+            "kind": "max",
+            "entity": "Center B"
+          }
+        ],
+        "witness": null,
+        "solver_checks": 0,
+        "elapsed_ms": 0.07
+      }
+    ],
+    "after": [
+      {
+        "task": {
+          "id": "t1",
+          "type": "maximum"
+        },
+        "question": "Which center has the highest value?",
+        "status": "DETERMINED",
+        "solver_status": "unsat",
+        "original_answer": {
+          "kind": "entities",
+          "entities": [
+            "Center A"
+          ],
+          "value": "",
+          "text": "Center A"
+        },
+        "explanation": "No dataset in the declared domain satisfies the accessible content and gives a different answer.",
+        "reasons": [],
+        "violated": [],
+        "witness": null,
+        "solver_checks": 1,
+        "elapsed_ms": 22.36
+      }
+    ],
+    "selection_method": "exact weighted set cover (dynamic programming)",
+    "added_words": 6,
+    "table_recommended": false,
+    "table_reason": "",
+    "candidates_considered": 13,
+    "scope_note": "This repair targets only the selected reasoning tasks. It does not establish that the chart is fully accessible."
+  },
+  "limitations": [
+    "Results hold for the modelled constraints and the declared value domain, not for every possible reading of the text.",
+    "DETERMINED means Z3 found no answer-changing dataset. It relies on correct parsing and on Z3 itself, and is not independently re-proved.",
+    "This is a task-specific information check. It is not a WCAG conformance result and does not replace testing with blind and low-vision people."
+  ]
+}

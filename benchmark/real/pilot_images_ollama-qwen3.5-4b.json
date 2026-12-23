@@ -1,0 +1,54 @@
+{
+ "split": "VisText validation (development), three hand-picked charts. Not a benchmark score.",
+ "model": "ollama/qwen3.5:4b-q4_K_M",
+ "run": "2026-12-23T06:29:13+00:00",
+ "usage": {
+  "calls": 3,
+  "cache_hits": 0,
+  "input_tokens": 2362,
+  "output_tokens": 670,
+  "usd": 0.0,
+  "calls_without_usage": 0
+ },
+ "images": [
+  {
+   "id": "2872_01",
+   "model": "ollama/qwen3.5:4b-q4_K_M",
+   "readable": true,
+   "chart_type": "bar",
+   "categories": 16,
+   "names_matched": 10,
+   "invented_names": 9,
+   "median_error_share_of_largest": 0.0378,
+   "within_2_percent_of_largest": 2,
+   "usd": 0.0,
+   "seconds": 79.17
+  },
+  {
+   "id": "3380_01",
+   "model": "ollama/qwen3.5:4b-q4_K_M",
+   "readable": true,
+   "chart_type": "bar",
+   "categories": 12,
+   "names_matched": 12,
+   "invented_names": 0,
+   "median_error_share_of_largest": 0.01,
+   "within_2_percent_of_largest": 8,
+   "usd": 0.0,
+   "seconds": 64.86
+  },
+  {
+   "id": "8780_01",
+   "model": "ollama/qwen3.5:4b-q4_K_M",
+   "readable": true,
+   "chart_type": "bar",
+   "categories": 14,
+   "names_matched": 14,
+   "invented_names": 0,
+   "median_error_share_of_largest": 0.0032,
+   "within_2_percent_of_largest": 14,
+   "usd": 0.0,
+   "seconds": 64.8
+  }
+ ]
+}
