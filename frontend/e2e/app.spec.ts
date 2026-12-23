@@ -133,7 +133,7 @@ test('challenge: own data, a two-way sentence, comparison and a verified record'
   await expect(table.getByText('Determined under every reading')).toHaveCount(1)
   await expect(table.getByText('Ambiguous under every reading')).toHaveCount(1)
   const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download proof record' }).click()])
-  const out = execFileSync('../.venv/bin/python', ['../scripts/verify_record.py', await d.path()], { encoding: 'utf-8' })
+  const out = execFileSync(process.env.PYTHON ?? '../.venv/bin/python', ['../scripts/verify_record.py', await d.path()], { encoding: 'utf-8' })
   expect(out).toContain('1 counterexamples rechecked, 0 problems')
   await shot(page, '12-challenge')
   await check(page)
